@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon AI Agent"
+  short_description: "AI-powered cross-border e-commerce agent for Amazon sellers"
+  default_prompt: "帮助进行亚马逊跨境电商的产品分析、Listing优化、竞品分析、评论分析等工作"

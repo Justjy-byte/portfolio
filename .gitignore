@@ -1,0 +1,11 @@
+﻿node_modules/
+unpackage/
+DerivedDataCache/
+*.mp3
+*.mp4
+*.wav
+*.aac
+*.flac
+projects/music-app/static/*.jpg
+projects/music-app/static/*.png
+.DS_Store
