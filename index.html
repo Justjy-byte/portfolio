@@ -1,91 +1,577 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>迷你做饭小游戏 · 欢乐小厨</title>
-<link rel="stylesheet" href="style.css">
+<title>庄钧堯 · 作品集</title>
+<meta name="description" content="庄钧堯的个人作品集 - 全栈开发 / AI 工程 / UE5 游戏 / 跨平台应用">
+<meta property="og:title" content="庄钧堯 · 作品集">
+<meta property="og:description" content="全栈开发 · AI 工程 · UE5 游戏 · 跨平台应用">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:'Noto Sans SC','Inter',-apple-system,sans-serif;
+    background:#05050a;
+    color:#e8e8f0;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased
+}
+
+/* ---- Particle Canvas ---- */
+#particles{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    z-index:0;pointer-events:none
+}
+
+/* ---- Navigation ---- */
+.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1rem 0;transition:.4s
+}
+.nav.scrolled{
+    background:rgba(5,5,10,.85);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding:0.6rem 0
+}
+.nav-inner{
+    max-width:1100px;margin:0 auto;padding:0 2rem;
+    display:flex;justify-content:space-between;align-items:center
+}
+.nav-logo{
+    font-weight:800;font-size:1.2rem;
+    background:linear-gradient(135deg,#6c63ff,#3ecf8e);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+    color:rgba(255,255,255,.5);text-decoration:none;
+    font-size:.85rem;transition:.3s;position:relative
+}
+.nav-links a::after{
+    content:'';position:absolute;bottom:-4px;left:0;
+    width:0;height:1.5px;
+    background:linear-gradient(90deg,#6c63ff,#3ecf8e);
+    transition:.4s
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+
+/* ---- Hero ---- */
+.hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    position:relative;z-index:1;padding:2rem;text-align:center
+}
+.hero-content{max-width:820px}
+.hero-badge{
+    display:inline-block;padding:.35rem 1.1rem;
+    border-radius:100px;font-size:.75rem;font-weight:600;
+    letter-spacing:3px;text-transform:uppercase;
+    background:linear-gradient(135deg,rgba(108,99,255,.12),rgba(62,207,142,.12));
+    border:1px solid rgba(108,99,255,.2);
+    color:#6c63ff;margin-bottom:2rem
+}
+.hero h1{
+    font-size:clamp(3rem,8vw,5.5rem);font-weight:800;
+    line-height:1.1;margin-bottom:.5rem
+}
+.hero h1 .gradient-text{
+    background:linear-gradient(135deg,#6c63ff,#3ecf8e,#6bcbff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.hero .subtitle{
+    font-size:clamp(1rem,2vw,1.25rem);
+    color:rgba(255,255,255,.45);line-height:1.8;
+    margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto
+}
+.hero-tags{
+    display:flex;flex-wrap:wrap;gap:.6rem;
+    justify-content:center;margin-bottom:3rem
+}
+.hero-tags span{
+    padding:.35rem .9rem;border-radius:8px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    font-size:.8rem;color:rgba(255,255,255,.5);
+    display:flex;align-items:center;gap:.4rem;
+    transition:.3s
+}
+.hero-tags span:hover{
+    background:rgba(108,99,255,.08);
+    border-color:rgba(108,99,255,.2);
+    color:#6c63ff
+}
+.hero-tags span i{font-size:.7rem;color:rgba(108,99,255,.6)}
+.hero-cta{
+    display:flex;gap:1rem;justify-content:center;
+    flex-wrap:wrap
+}
+.hero-cta a{
+    display:flex;align-items:center;gap:.6rem;
+    padding:.7rem 1.6rem;border-radius:12px;
+    text-decoration:none;font-weight:600;font-size:.9rem;
+    transition:.3s
+}
+.hero-cta .primary{
+    background:linear-gradient(135deg,#6c63ff,#5a52e0);
+    color:#fff;box-shadow:0 4px 20px rgba(108,99,255,.3)
+}
+.hero-cta .primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 30px rgba(108,99,255,.4)
+}
+.hero-cta .secondary{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    color:rgba(255,255,255,.7)
+}
+.hero-cta .secondary:hover{
+    background:rgba(255,255,255,.08);
+    color:#fff
+}
+.scroll-indicator{
+    position:absolute;bottom:2.5rem;left:50%;
+    transform:translateX(-50%);
+    animation:bounce 2.2s infinite;
+    color:rgba(255,255,255,.2);font-size:1.1rem
+}
+@keyframes bounce{
+    0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}
+    40%{transform:translateX(-50%) translateY(-10px)}
+    60%{transform:translateX(-50%) translateY(-5px)}
+}
+
+/* ---- Section ---- */
+.section{
+    position:relative;z-index:1;
+    max-width:1100px;margin:0 auto;padding:6rem 2rem
+}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{
+    font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:.8rem
+}
+.section-header h2 .highlight{
+    background:linear-gradient(135deg,#6c63ff,#3ecf8e);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.section-header p{color:rgba(255,255,255,.4);font-size:1rem}
+.section-header .bar{
+    width:50px;height:3px;margin:1.2rem auto 0;
+    background:linear-gradient(90deg,#6c63ff,#3ecf8e);border-radius:2px
+}
+
+/* ---- Projects ---- */
+.projects{display:flex;flex-direction:column;gap:2rem}
+
+.project-card{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:20px;overflow:hidden;
+    transition:.5s cubic-bezier(.25,.46,.45,.94);
+    opacity:0;transform:translateY(40px)
+}
+.project-card.visible{opacity:1;transform:translateY(0)}
+.project-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(108,99,255,.2);
+    box-shadow:0 20px 60px rgba(108,99,255,.08)
+}
+.project-inner{
+    display:grid;grid-template-columns:280px 1fr
+}
+.project-visual{
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    min-height:260px
+}
+.project-visual .visual-bg{
+    position:absolute;inset:0;opacity:.12;
+    transition:.6s
+}
+.project-card:hover .visual-bg{opacity:.2}
+.project-visual .visual-icon{font-size:3.5rem;position:relative;z-index:1}
+.project-visual .visual-tag{
+    position:absolute;bottom:1rem;left:1rem;
+    font-size:.6rem;letter-spacing:2px;text-transform:uppercase;
+    color:rgba(255,255,255,.2);font-weight:600
+}
+.project-visual.amz .visual-bg{background:linear-gradient(135deg,#ff9900,#146eb4)}
+.project-visual.amz .visual-icon{color:#ff9900}
+.project-visual.ue5 .visual-bg{background:linear-gradient(135deg,#e74c3c,#f39c12)}
+.project-visual.ue5 .visual-icon{color:#e74c3c}
+.project-visual.ml .visual-bg{background:linear-gradient(135deg,#8e44ad,#3498db)}
+.project-visual.ml .visual-icon{color:#8e44ad}
+.project-visual.app .visual-bg{background:linear-gradient(135deg,#2f54eb,#eb2f96)}
+.project-visual.app .visual-icon{color:#2f54eb}
+
+.project-info{padding:2rem 2rem 2rem 1.5rem;display:flex;flex-direction:column}
+.project-card:nth-child(even) .project-inner{direction:rtl}
+.project-card:nth-child(even) .project-info{padding:2rem 1.5rem 2rem 2rem}
+.project-card:nth-child(even) .project-inner>*{direction:ltr}
+
+.project-num{
+    font-size:.7rem;font-weight:700;letter-spacing:2px;
+    color:var(--accent,#6c63ff);margin-bottom:.35rem
+}
+.project-info h3{font-size:1.35rem;font-weight:700;margin-bottom:.15rem}
+.project-eng{font-size:.8rem;color:rgba(255,255,255,.3);margin-bottom:.8rem}
+.tech-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.tech-stack span{
+    padding:.15rem .6rem;border-radius:5px;
+    font-size:.7rem;font-weight:500;
+    background:rgba(108,99,255,.08);color:#6c63ff;
+    border:1px solid rgba(108,99,255,.12)
+}
+.tech-stack .py{background:rgba(55,118,173,.12);color:#6bcbff;border-color:rgba(55,118,173,.2)}
+.tech-stack .ue{background:rgba(0,173,239,.12);color:#6bcbff;border-color:rgba(0,173,239,.2)}
+.tech-stack .ml{background:rgba(142,68,173,.12);color:#c39bd3;border-color:rgba(142,68,173,.2)}
+.tech-stack .uni{background:rgba(47,84,235,.12);color:#6bcbff;border-color:rgba(47,84,235,.2)}
+.tech-stack .vu{background:rgba(66,184,131,.12);color:#3ecf8e;border-color:rgba(66,184,131,.2)}
+.tech-stack .js{background:rgba(227,76,38,.12);color:#ff6b6b;border-color:rgba(227,76,38,.2)}
+.tech-stack .ai{background:rgba(255,107,107,.12);color:#ff6b6b;border-color:rgba(255,107,107,.2)}
+.project-desc{color:rgba(255,255,255,.45);font-size:.88rem;line-height:1.8;flex:1}
+.project-desc ul{list-style:none;margin-top:.3rem}
+.project-desc ul li{padding:.2rem 0;display:flex;gap:.5rem;align-items:flex-start}
+.project-desc ul li i{color:#6c63ff;font-size:.65rem;margin-top:.42rem;flex-shrink:0}
+
+/* ---- Skills ---- */
+.skills-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1rem
+}
+.skill-card{
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;padding:1.5rem;text-align:center;
+    transition:.4s;opacity:0;transform:translateY(20px)
+}
+.skill-card.visible{opacity:1;transform:translateY(0)}
+.skill-card:hover{
+    border-color:rgba(108,99,255,.2);
+    transform:translateY(-3px);
+    box-shadow:0 8px 30px rgba(108,99,255,.06)
+}
+.skill-icon{
+    width:48px;height:48px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto .8rem;font-size:1.2rem
+}
+.skill-card h4{font-size:.9rem;font-weight:600;margin-bottom:.3rem}
+.skill-card p{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.5}
+
+/* ---- Contact ---- */
+.contact-section{
+    text-align:center;padding:4rem 2rem 6rem;
+    position:relative;z-index:1
+}
+.contact-section h2{
+    font-size:clamp(1.5rem,2.5vw,2rem);
+    margin-bottom:1rem
+}
+.contact-section p{color:rgba(255,255,255,.4);margin-bottom:2rem}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.contact-links a{
+    display:flex;align-items:center;gap:.5rem;
+    padding:.6rem 1.2rem;border-radius:10px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    color:rgba(255,255,255,.6);text-decoration:none;
+    font-size:.85rem;transition:.3s
+}
+.contact-links a:hover{
+    background:rgba(108,99,255,.1);
+    border-color:rgba(108,99,255,.2);
+    color:#6c63ff
+}
+
+/* ---- Footer ---- */
+.footer{
+    text-align:center;padding:2rem;
+    border-top:1px solid rgba(255,255,255,.04);
+    color:rgba(255,255,255,.2);font-size:.8rem;position:relative;z-index:1
+}
+
+/* ---- Responsive ---- */
+@media(max-width:900px){
+    .project-inner{grid-template-columns:1fr}
+    .project-card:nth-child(even) .project-inner{direction:ltr}
+    .project-visual{min-height:160px}
+    .project-visual .visual-icon{font-size:2.5rem}
+    .project-info{padding:1.5rem!important}
+    .skills-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+    .nav-links{display:none}
+    .hero h1{font-size:2.3rem}
+    .section{padding:3rem 1.2rem}
+    .skills-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <h1>欢乐小厨</h1>
-    <p class="subtitle">迷你做饭小游戏 · 单人网页版</p>
-  </header>
 
-  <!-- 开始界面 -->
-  <section id="startScreen" class="panel screen">
-    <h2>欢迎来到欢乐小厨</h2>
-    <p class="lead">你是今天的主厨。客人不断点单，你要在订单超时前把菜做出来、端上桌。</p>
-    <div class="howto">
-      <h3>怎么玩</h3>
-      <ol>
-        <li><b>看订单：</b>上方订单卡会显示客人点的菜和剩余时间，超时订单就作废。</li>
-        <li><b>选食材：</b>点下方食材，把菜谱需要的食材放进备菜盘。点已选食材可以拿下来。</li>
-        <li><b>烹饪：</b>食材齐了点「开始烹饪」，等进度条走完，菜就进了出餐区。食材不对会做出「黑暗料理」。</li>
-        <li><b>上菜：</b>点出餐区的菜选中它，再点对应订单的「上菜」；也可以直接点订单上的「上菜」，会自动端上对得上的菜。</li>
-        <li><b>过关：</b>共 3 关，每关 60 秒，越往后订单越多、时间越紧。第 3 关结束结算。</li>
-      </ol>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">庄钧堯</div>
+        <ul class="nav-links">
+            <li><a href="#projects">项目</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
     </div>
-    <div class="recipes-preview" id="startRecipes"></div>
-    <button id="startBtn" class="btn primary big">开始营业</button>
-    <p class="hint">小提示：剩一半以上时间上菜有 +5 分奖励；订单超时、黑暗料理都会拉低准确率。</p>
-  </section>
+</nav>
 
-  <!-- 游戏主界面 -->
-  <section id="gameScreen" class="screen hidden">
-    <div class="hud">
-      <div class="hud-item"><span class="hud-label">关卡</span><span id="hudLevel" class="hud-value">第 1 关 / 共 3 关</span></div>
-      <div class="hud-item"><span class="hud-label">本关剩余</span><span id="hudTime" class="hud-value">60 秒</span></div>
-      <div class="hud-item"><span class="hud-label">金币</span><span id="hudCoins" class="hud-value">0</span></div>
-      <div class="hud-item"><span class="hud-label">分数</span><span id="hudScore" class="hud-value">0</span></div>
-      <div class="hud-item"><span class="hud-label">已上菜 / 超时</span><span id="hudServed" class="hud-value">0 / 0</span></div>
-      <div class="hud-item"><span class="hud-label">准确率</span><span id="hudAccuracy" class="hud-value">100%</span></div>
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Portfolio 2025</div>
+        <h1><span class="gradient-text">庄钧堯</span></h1>
+        <p class="subtitle">
+            全栈开发者 / AI 工程师 / 游戏开发者<br>
+            用代码解决问题，在技术与创意之间寻找交汇点
+        </p>
+        <div class="hero-tags">
+            <span><i class="fas fa-robot"></i> AI Agent</span>
+            <span><i class="fas fa-gamepad"></i> UE5 游戏</span>
+            <span><i class="fas fa-brain"></i> 机器学习</span>
+            <span><i class="fas fa-mobile-alt"></i> 跨平台开发</span>
+            <span><i class="fas fa-shopping-cart"></i> 跨境电商</span>
+        </div>
+        <div class="hero-cta">
+            <a href="#projects" class="primary"><i class="fas fa-arrow-down"></i> 查看项目</a>
+            <a href="#contact" class="secondary"><i class="fas fa-envelope"></i> 联系我</a>
+        </div>
     </div>
-    <div id="levelBanner" class="banner hidden"></div>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+</section>
 
-    <h2 class="section-title">客人订单</h2>
-    <div id="orders" class="orders"></div>
-    <p id="ordersEmpty" class="empty-note">暂无订单，下一位客人马上就到……</p>
-
-    <h2 class="section-title">备菜盘 <span class="section-note">（点食材加入 / 点已选食材拿下）</span></h2>
-    <div id="tray" class="tray"><span class="tray-empty">备菜盘是空的，先选食材</span></div>
-    <div class="cook-row">
-      <button id="cookBtn" class="btn primary" disabled>开始烹饪</button>
-      <button id="clearTrayBtn" class="btn">清空备菜盘</button>
-      <span id="cookHint" class="cook-hint">先选食材</span>
+<section class="section" id="projects">
+    <div class="section-header">
+        <h2>精选 <span class="highlight">项目</span></h2>
+        <p>4 个跨领域的完整项目</p>
+        <div class="bar"></div>
     </div>
-    <div id="stove" class="stove hidden">
-      <div class="stove-label"><span id="stoveDish">烹饪中……</span><span id="stoveTime"></span></div>
-      <div class="progress"><div id="stoveBar" class="progress-fill"></div></div>
+    <div class="projects">
+
+        <!-- 1. Amazon Agent -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual amz">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fab fa-amazon"></i></div>
+                    <div class="visual-tag">Cross-border E-commerce</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">01</div>
+                    <h3>跨境电商 AI Agent</h3>
+                    <div class="project-eng">Amazon AI Assistant · CLI Tool</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="ai">Qwen3-VL</span><span class="ai">GPT-5</span><span class="js">CLI</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>为亚马逊跨境卖家打造的 AI 智能助手，集成多项核心电商能力：</p>
+                        <ul>
+                            <li><i class="fas fa-camera"></i> 基于 Qwen3-VL 视觉模型的商品图片分析</li>
+                            <li><i class="fas fa-file-alt"></i> Listing 生成、优化与多语言翻译</li>
+                            <li><i class="fas fa-star"></i> 评论分析与 FBA 利润计算</li>
+                            <li><i class="fas fa-chart-line"></i> 关键词研究与竞品市场分析</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/amazon-agent" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Overcooked UE5 -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual ue5">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="visual-tag">Unreal Engine 5</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">02</div>
+                    <h3>分手厨房 Autocook</h3>
+                    <div class="project-eng">Overcooked! Clone · UE 5.7</div>
+                    <div class="tech-stack">
+                        <span class="ue">UE5</span><span class="ue">Blueprint</span><span class="ai">Behavior Tree</span><span class="js">UMG</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>基于 UE5 的俯视角合作烹饪游戏，完整复现核心玩法并扩展 AI 系统：</p>
+                        <ul>
+                            <li><i class="fas fa-robot"></i> 基于 Behavior Tree 的 AI 厨师 (AutocookAI)</li>
+                            <li><i class="fas fa-apple-alt"></i> 多种食材与厨具的物品系统</li>
+                            <li><i class="fas fa-clipboard-list"></i> 订单生成、匹配与统计管理</li>
+                            <li><i class="fas fa-desktop"></i> 完整 UMG UI：菜单、设置、HUD、结算</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Wine Classification -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual ml">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-wine-bottle"></i></div>
+                    <div class="visual-tag">Machine Learning</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">03</div>
+                    <h3>葡萄酒分类分析</h3>
+                    <div class="project-eng">Wine Classification · Scikit-learn</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="ml">SVM</span><span class="ml">Random Forest</span><span class="ml">Decision Tree</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>AI 课程设计项目，基于 13 个化学特征对 3 类葡萄酒进行多分类对比：</p>
+                        <ul>
+                            <li><i class="fas fa-flask"></i> 酒精含量、苹果酸、灰分、镁、总酚类等特征</li>
+                            <li><i class="fas fa-chart-bar"></i> SVM（线性核）vs 决策树（预剪枝）vs 随机森林</li>
+                            <li><i class="fas fa-check-circle"></i> 准确率、混淆矩阵、特征重要性分析</li>
+                            <li><i class="fas fa-file-word"></i> 完整实验过程与结果分析报告</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/wine-classification" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Music App -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual app">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-music"></i></div>
+                    <div class="visual-tag">Cross-platform App</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">04</div>
+                    <h3>音乐 MV 播放器小程序</h3>
+                    <div class="project-eng">Music Player · UniApp (Vue 3)</div>
+                    <div class="tech-stack">
+                        <span class="uni">UniApp</span><span class="vu">Vue 3</span><span class="js">JavaScript</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>基于 UniApp 的跨平台音乐 MV 播放器，一套代码多端运行：</p>
+                        <ul>
+                            <li><i class="fas fa-home"></i> 首页：推荐歌曲 &amp; MV 展示</li>
+                            <li><i class="fas fa-list"></i> 音乐 &amp; MV 列表，支持搜索过滤</li>
+                            <li><i class="fas fa-play-circle"></i> 播放详情页与 MV 播放页</li>
+                            <li><i class="fas fa-mobile-alt"></i> 支持 Android / iOS / 微信 / 支付宝多端发布</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/music-app" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
+</section>
 
-    <h2 class="section-title">食材区</h2>
-    <div id="ingredients" class="ingredients"></div>
-
-    <h2 class="section-title">出餐区 <span class="section-note">（点菜选中，再点订单上菜）</span></h2>
-    <div id="readyArea" class="ready-area"><span class="tray-empty">出餐区是空的</span></div>
-
-    <h2 class="section-title">菜谱</h2>
-    <div id="recipes" class="recipes"></div>
-
-    <div class="game-actions">
-      <button id="restartBtn" class="btn">重新开始</button>
+<section class="section" id="skills">
+    <div class="section-header">
+        <h2>技术 <span class="highlight">栈</span></h2>
+        <p>跨领域的技术能力</p>
+        <div class="bar"></div>
     </div>
-  </section>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-icon" style="background:rgba(108,99,255,.12);color:#6c63ff"><i class="fab fa-python"></i></div>
+            <h4>Python</h4>
+            <p>数据科学 · AI Agent · 后端</p>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon" style="background:rgba(0,173,239,.12);color:#6bcbff"><i class="fas fa-cube"></i></div>
+            <h4>Unreal Engine 5</h4>
+            <p>蓝图 · 游戏逻辑 · AI 系统</p>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon" style="background:rgba(66,184,131,.12);color:#3ecf8e"><i class="fab fa-vuejs"></i></div>
+            <h4>Vue / UniApp</h4>
+            <p>跨平台前端 · 小程序开发</p>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon" style="background:rgba(255,107,107,.12);color:#ff6b6b"><i class="fas fa-brain"></i></div>
+            <h4>机器学习</h4>
+            <p>Scikit-learn · 分类与预测</p>
+        </div>
+    </div>
+</section>
 
-  <!-- 结算界面 -->
-  <section id="endScreen" class="panel screen hidden">
-    <h2>打烊结算</h2>
-    <p class="lead">今天的营业结束啦，这是你的成绩单：</p>
-    <div id="summary" class="summary"></div>
-    <p id="verdict" class="verdict"></p>
-    <button id="playAgainBtn" class="btn primary big">再来一局</button>
-  </section>
+<section class="contact-section" id="contact">
+    <h2>联系我</h2>
+    <p>对我的项目感兴趣？欢迎通过以下方式联系</p>
+    <div class="contact-links">
+        <a href="#"><i class="fas fa-envelope"></i> 电子邮箱</a>
+        <a href="#"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+</section>
 
-  <div id="toast" class="toast hidden"></div>
-  <footer class="footer">原创小游戏 · 全部图形均为 CSS 绘制，无任何版权素材 · 学校项目</footer>
-</div>
-<script src="game.js"></script>
+<footer class="footer">
+    <p>&copy; 2025 庄钧堯 · All rights reserved</p>
+</footer>
+
+<script>
+// ---- Particles ----
+const c = document.getElementById('particles');
+const ctx = c.getContext('2d');
+let particles = [], mouse = {x:0,y:0};
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+class Particle{
+    constructor(){
+        this.reset();
+        this.y=Math.random()*c.height
+    }
+    reset(){
+        this.x=Math.random()*c.width;
+        this.y=-10;
+        this.size=Math.random()*2+.5;
+        this.speedX=(Math.random()-.5)*.3;
+        this.speedY=Math.random()*.4+.05;
+        this.opacity=Math.random()*.5+.1
+    }
+    update(){
+        this.x+=this.speedX;
+        this.y+=this.speedY;
+        if(this.y>c.height+10)this.reset();
+        const dx=mouse.x-this.x,dy=mouse.y-this.y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+            const f=(120-d)/120*.005;
+            this.x-=dx*f;this.y-=dy*f
+        }
+    }
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=`rgba(108,99,255,${this.opacity})`;ctx.fill()}
+}
+for(let i=0;i<80;i++)particles.push(new Particle);
+function animate(){ctx.clearRect(0,0,c.width,c.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animate)}
+animate();
+
+// ---- Nav scroll ----
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// ---- Scroll animations ----
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+        if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),120*i);observer.unobserve(e.target)}
+    })
+},{threshold:.1});
+document.querySelectorAll('.project-card,.skill-card').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
+
