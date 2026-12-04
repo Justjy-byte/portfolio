@@ -209,6 +209,12 @@ body{
 .project-visual.ml .visual-icon{color:#8e44ad}
 .project-visual.app .visual-bg{background:linear-gradient(135deg,#2f54eb,#eb2f96)}
 .project-visual.app .visual-icon{color:#2f54eb}
+.project-visual.api .visual-bg{background:linear-gradient(135deg,#3ecf8e,#3498db)}
+.project-visual.api .visual-icon{color:#3ecf8e}
+.project-visual.game .visual-bg{background:linear-gradient(135deg,#ff6b6b,#feca57)}
+.project-visual.game .visual-icon{color:#ff6b6b}
+.project-visual.doc .visual-bg{background:linear-gradient(135deg,#6c63ff,#eb2f96)}
+.project-visual.doc .visual-icon{color:#6c63ff}
 
 .project-info{padding:2rem 2rem 2rem 1.5rem;display:flex;flex-direction:column}
 .project-card:nth-child(even) .project-inner{direction:rtl}
@@ -353,7 +359,7 @@ body{
 <section class="section" id="projects">
     <div class="section-header">
         <h2>精选 <span class="highlight">项目</span></h2>
-        <p>3 个跨领域的完整项目</p>
+        <p>6 个跨领域的完整项目</p>
         <div class="bar"></div>
     </div>
     <div class="projects">
@@ -443,6 +449,92 @@ body{
                     </div>
                 </div>
             </div>
+        <!-- 4. Wine Backend Service -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual api">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-server"></i></div>
+                    <div class="visual-tag">Backend Service</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">04</div>
+                    <h3>葡萄酒分类预测服务</h3>
+                    <div class="project-eng">Wine Prediction Service · Flask + SQLite</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="py">Flask</span><span class="ml">Random Forest</span><span class="js">SQLite</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>将葡萄酒分类实验升级为可调用的 HTTP 预测服务：</p>
+                        <ul>
+                            <li><i class="fas fa-wine-bottle"></i> 随机森林（100 棵树），13 个化学特征预测 3 类葡萄酒</li>
+                            <li><i class="fas fa-exchange-alt"></i> /predict 与 /history 接口 + 网页表单</li>
+                            <li><i class="fas fa-database"></i> 每次预测记入 SQLite，可查询历史记录</li>
+                            <li><i class="fas fa-laptop"></i> 学校项目，本地运行，未部署</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/wine-backend" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Mini Cooking Game -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual game">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="visual-tag">Web Game</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">05</div>
+                    <h3>迷你做饭小游戏 · 欢乐小厨</h3>
+                    <div class="project-eng">Mini Cooking Game · HTML/CSS/JS</div>
+                    <div class="tech-stack">
+                        <span class="js">HTML</span><span class="js">CSS</span><span class="js">JavaScript</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>独立设计并实现的可玩网页做饭游戏：</p>
+                        <ul>
+                            <li><i class="fas fa-utensils"></i> 3 种菜品、3 关难度曲线（订单间隔与存活时间递进）</li>
+                            <li><i class="fas fa-sync-alt"></i> 核心循环：接单—选食材—烹饪—上菜</li>
+                            <li><i class="fas fa-trophy"></i> 计时、计分、准确率与结算系统</li>
+                            <li><i class="fas fa-file-alt"></i> 附策划文档，说明数值与难度设计</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/mini-cooking-game" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Game Teardowns -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual doc">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-search"></i></div>
+                    <div class="visual-tag">Game Design Analysis</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">06</div>
+                    <h3>热门游戏反推拆解</h3>
+                    <div class="project-eng">Game Teardowns · Design Analysis</div>
+                    <div class="tech-stack">
+                        <span class="ai">游戏策划</span><span class="ai">核心循环</span><span class="ai">数值分析</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>独立设计分析：按统一模板反推三款热门游戏：</p>
+                        <ul>
+                            <li><i class="fas fa-gamepad"></i> 拆解《胡闹厨房》、王者荣耀、原神</li>
+                            <li><i class="fas fa-th-list"></i> 七节模板：核心循环 / 系统 / 数值 / 留存 / 优缺点 / 借鉴点</li>
+                            <li><i class="fas fa-lightbulb"></i> 每款给出三点优点、三点改进与可借鉴的设计点</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/game-teardowns" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         </div>
 
     </div>
@@ -459,11 +551,6 @@ body{
             <div class="skill-icon" style="background:rgba(108,99,255,.12);color:#6c63ff"><i class="fab fa-python"></i></div>
             <h4>Python</h4>
             <p>数据科学 · AI Agent · 后端</p>
-        </div>
-        <div class="skill-card">
-            <div class="skill-icon" style="background:rgba(0,173,239,.12);color:#6bcbff"><i class="fas fa-cube"></i></div>
-            <h4>Unreal Engine 5</h4>
-            <p>蓝图 · 游戏逻辑 · AI 系统</p>
         </div>
         <div class="skill-card">
             <div class="skill-icon" style="background:rgba(66,184,131,.12);color:#3ecf8e"><i class="fab fa-vuejs"></i></div>
