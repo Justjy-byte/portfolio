@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>迷你做饭小游戏 · 欢乐小厨</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>欢乐小厨</h1>
+    <p class="subtitle">迷你做饭小游戏 · 单人网页版</p>
+  </header>
+
+  <!-- 开始界面 -->
+  <section id="startScreen" class="panel screen">
+    <h2>欢迎来到欢乐小厨</h2>
+    <p class="lead">你是今天的主厨。客人不断点单，你要在订单超时前把菜做出来、端上桌。</p>
+    <div class="howto">
+      <h3>怎么玩</h3>
+      <ol>
+        <li><b>看订单：</b>上方订单卡会显示客人点的菜和剩余时间，超时订单就作废。</li>
+        <li><b>选食材：</b>点下方食材，把菜谱需要的食材放进备菜盘。点已选食材可以拿下来。</li>
+        <li><b>烹饪：</b>食材齐了点「开始烹饪」，等进度条走完，菜就进了出餐区。食材不对会做出「黑暗料理」。</li>
+        <li><b>上菜：</b>点出餐区的菜选中它，再点对应订单的「上菜」；也可以直接点订单上的「上菜」，会自动端上对得上的菜。</li>
+        <li><b>过关：</b>共 3 关，每关 60 秒，越往后订单越多、时间越紧。第 3 关结束结算。</li>
+      </ol>
+    </div>
+    <div class="recipes-preview" id="startRecipes"></div>
+    <button id="startBtn" class="btn primary big">开始营业</button>
+    <p class="hint">小提示：剩一半以上时间上菜有 +5 分奖励；订单超时、黑暗料理都会拉低准确率。</p>
+  </section>
+
+  <!-- 游戏主界面 -->
+  <section id="gameScreen" class="screen hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">关卡</span><span id="hudLevel" class="hud-value">第 1 关 / 共 3 关</span></div>
+      <div class="hud-item"><span class="hud-label">本关剩余</span><span id="hudTime" class="hud-value">60 秒</span></div>
+      <div class="hud-item"><span class="hud-label">金币</span><span id="hudCoins" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">分数</span><span id="hudScore" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">已上菜 / 超时</span><span id="hudServed" class="hud-value">0 / 0</span></div>
+      <div class="hud-item"><span class="hud-label">准确率</span><span id="hudAccuracy" class="hud-value">100%</span></div>
+    </div>
+    <div id="levelBanner" class="banner hidden"></div>
+
+    <h2 class="section-title">客人订单</h2>
+    <div id="orders" class="orders"></div>
+    <p id="ordersEmpty" class="empty-note">暂无订单，下一位客人马上就到……</p>
+
+    <h2 class="section-title">备菜盘 <span class="section-note">（点食材加入 / 点已选食材拿下）</span></h2>
+    <div id="tray" class="tray"><span class="tray-empty">备菜盘是空的，先选食材</span></div>
+    <div class="cook-row">
+      <button id="cookBtn" class="btn primary" disabled>开始烹饪</button>
+      <button id="clearTrayBtn" class="btn">清空备菜盘</button>
+      <span id="cookHint" class="cook-hint">先选食材</span>
+    </div>
+    <div id="stove" class="stove hidden">
+      <div class="stove-label"><span id="stoveDish">烹饪中……</span><span id="stoveTime"></span></div>
+      <div class="progress"><div id="stoveBar" class="progress-fill"></div></div>
+    </div>
+
+    <h2 class="section-title">食材区</h2>
+    <div id="ingredients" class="ingredients"></div>
+
+    <h2 class="section-title">出餐区 <span class="section-note">（点菜选中，再点订单上菜）</span></h2>
+    <div id="readyArea" class="ready-area"><span class="tray-empty">出餐区是空的</span></div>
+
+    <h2 class="section-title">菜谱</h2>
+    <div id="recipes" class="recipes"></div>
+
+    <div class="game-actions">
+      <button id="restartBtn" class="btn">重新开始</button>
+    </div>
+  </section>
+
+  <!-- 结算界面 -->
+  <section id="endScreen" class="panel screen hidden">
+    <h2>打烊结算</h2>
+    <p class="lead">今天的营业结束啦，这是你的成绩单：</p>
+    <div id="summary" class="summary"></div>
+    <p id="verdict" class="verdict"></p>
+    <button id="playAgainBtn" class="btn primary big">再来一局</button>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <footer class="footer">原创小游戏 · 全部图形均为 CSS 绘制，无任何版权素材 · 学校项目</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
