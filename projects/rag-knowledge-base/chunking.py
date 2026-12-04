@@ -20,6 +20,7 @@ HEADING_RE = re.compile(r"^(#{1,3})\s+(.*)$", re.M)
 SOURCE_TITLES = {
     "portfolio-readme": "作品集",
     "amazon-agent": "亚马逊 Agent",
+    "amazon-commands": "亚马逊 Agent 子命令",
     "wine-classification": "葡萄酒分类",
     "music-app": "音乐小程序",
     "wine-backend": "葡萄酒后端服务",
@@ -70,6 +71,32 @@ def split_long(text, max_chars=MAX_CHARS, overlap=OVERLAP):
     return [c for c in chunks if c]
 
 
+def extract_table_chunks(body, title, heading):
+    """把 Markdown 表格按行拆成独立块。
+
+    原因：整张大表格切成一块时，表格式文本和中文提问的词很难对上号，
+    检索时排得很靠后（亚马逊 Agent 的 12 个子命令表就是例子）。
+    每行单独成块，并带上表头做上下文，提问某个命令名就能直接命中那一行。
+    """
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip().startswith("|")]
+    if len(lines) < 3:
+        return []
+    header = lines[0]
+    # 第二行是分隔行（| --- | --- |），跳过
+    if set(lines[1].replace("|", "").strip()) <= set("-: "):
+        data_rows = lines[2:]
+    else:
+        data_rows = lines[1:]
+    return [
+        {
+            "text": f"[{title} / {heading}] 表格行 {header} {row}",
+            "source": None,  # 调用方补上文件名
+            "heading": heading,
+        }
+        for row in data_rows
+    ]
+
+
 def chunk_file(path):
     """切一个 Markdown 文件，返回 [{text, source, heading}]。"""
     text = Path(path).read_text(encoding="utf-8")
@@ -82,6 +109,9 @@ def chunk_file(path):
                 "source": Path(path).name,
                 "heading": heading,
             })
+        for row_chunk in extract_table_chunks(body, title, heading):
+            row_chunk["source"] = Path(path).name
+            out.append(row_chunk)
     return out
 
 

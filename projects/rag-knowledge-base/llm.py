@@ -1,8 +1,8 @@
 """调用大模型生成回答（RAG 的 G = Generate）。
 
 模型：Qwen（与亚马逊 Agent 项目同一家供应商 SiliconFlow），
-只从环境变量 SILICONFLOW_API_KEY 读 key，代码里绝不写 key，
-也不从任何本地 .env 文件读 key。
+只从环境变量 SILICONFLOW_API_KEY 读 key（或项目根目录的本地 .env
+文件，见 config.py），代码里绝不写 key，.env 也绝不提交。
 
 没有 key 时：不伪造答案，调用方改走“只检索”模式。
 """
@@ -10,6 +10,10 @@
 import json
 import os
 import urllib.request
+
+from config import load_dotenv
+
+load_dotenv()
 
 API_URL = "https://api.siliconflow.cn/v1/chat/completions"
 MODEL = os.environ.get("SILICONFLOW_MODEL", "Qwen/Qwen3-8B")

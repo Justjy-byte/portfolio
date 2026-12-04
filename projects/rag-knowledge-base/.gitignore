@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env
 tfidf_index.json
+vector_index.json

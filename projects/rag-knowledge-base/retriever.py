@@ -1,26 +1,24 @@
-"""检索层：ChromaDB（向量）为主，TF-IDF 为兜底。
+"""检索层：ChromaDB（中文向量）+ TF-IDF，混合检索。
 
-为什么有两套：
-- 首选 ChromaDB + 默认本地 embedding 模型（all-MiniLM-L6-v2，
-  通过 ONNX 在本地跑，不用把文本发给任何外部 embedding 服务）。
-  块以向量存进 chroma_db/，查询时按向量相似度取 top-k。
-- 如果本机装不上 Chroma（或模型下载失败），用 scikit-learn 的
-  TF-IDF + 余弦相似度做检索，索引存为 tfidf_index.json。
-  TF-IDF 不是神经网络 embedding，README 里会如实说明，
-  绝不把 TF-IDF 说成向量 embedding。
+向量 embedding 提供方见 embeddings.py：
+- 默认本机 BAAI/bge-small-zh-v1.5（中文训练，ONNX 本地跑）；
+- EMBEDDING_PROVIDER=siliconflow 时用 SiliconFlow 的 BAAI/bge-m3。
+建索引时把用的是哪个 embedding 模型写进 vector_index.json，
+查询时按记录重建同一个 embedder——查和建必须用同一个模型，
+否则向量不在一个空间里，结果全错。
 
-两个后端对外接口完全一样：build(chunks) 建索引，search(query, k)
-返回 [{text, source, heading, score}]。
+TF-IDF（scikit-learn，char_wb 字词 n-gram）仍保留做第二路信号：
+中文关键词匹配强，能补向量漏掉的字面命中。两路用倒数排名融合
+（RRF, k=60）合并，权重用实测定（见 eval.py）。
 """
 
 import json
-import math
 from pathlib import Path
 
 COLLECTION_NAME = "project-docs"
 
 
-# ---------------- TF-IDF 兜底 ----------------
+# ---------------- TF-IDF ----------------
 
 class TfidfRetriever:
     def __init__(self, index_path):
@@ -28,7 +26,6 @@ class TfidfRetriever:
 
     def build(self, chunks):
         from sklearn.feature_extraction.text import TfidfVectorizer
-        from sklearn.metrics.pairwise import cosine_similarity
 
         self.chunks = chunks
         self.vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))
@@ -73,11 +70,12 @@ class TfidfRetriever:
         ]
 
 
-# ---------------- ChromaDB 向量 ----------------
+# ---------------- ChromaDB 向量（显式中文 embedding） ----------------
 
 class ChromaRetriever:
-    def __init__(self, persist_dir):
+    def __init__(self, persist_dir, embedder=None):
         self.persist_dir = Path(persist_dir)
+        self.embedder = embedder  # None 时用 Chroma 默认 embedding（旧行为）
 
     def build(self, chunks):
         import chromadb
@@ -88,11 +86,14 @@ class ChromaRetriever:
         except Exception:
             pass
         coll = client.get_or_create_collection(COLLECTION_NAME)
-        coll.add(
+        kwargs = dict(
             ids=[f"chunk-{i}" for i in range(len(chunks))],
             documents=[c["text"] for c in chunks],
             metadatas=[{"source": c["source"], "heading": c["heading"]} for c in chunks],
         )
+        if self.embedder is not None:
+            kwargs["embeddings"] = self.embedder.embed([c["text"] for c in chunks])
+        coll.add(**kwargs)
         return len(chunks)
 
     def search(self, query, k=5):
@@ -100,7 +101,12 @@ class ChromaRetriever:
 
         client = chromadb.PersistentClient(path=str(self.persist_dir))
         coll = client.get_collection(COLLECTION_NAME)
-        res = coll.query(query_texts=[query], n_results=k)
+        if self.embedder is not None:
+            res = coll.query(
+                query_embeddings=[self.embedder.embed([query])[0]], n_results=k
+            )
+        else:
+            res = coll.query(query_texts=[query], n_results=k)
         out = []
         for doc, meta, dist in zip(
             res["documents"][0], res["metadatas"][0], res["distances"][0]
@@ -118,22 +124,24 @@ class ChromaRetriever:
 # ---------------- 混合检索：向量 + TF-IDF ----------------
 
 class HybridRetriever:
-    """同时查 Chroma 和 TF-IDF，用倒数排名融合（RRF, k=60）合并结果。
+    """两路同时查，用倒数排名融合（RRF, k=60）合并结果。
 
-    原因：Chroma 默认 embedding 模型是英文训练的 all-MiniLM-L6-v2，
-    对中文区分度弱；TF-IDF（char_wb 字词 n-gram）对中文关键词匹配强。
-    实测三道题：单用 Chroma 只对 1 道，混合后 3 道都命中正确文档，
-    所以 TF-IDF 权重给 2.0、Chroma 给 1.0。分数只用于排序展示，不代表置信度。
+    权重用 eval.py 实测定。第一版权重是 Chroma 1.0、TF-IDF 2.0，
+    因为当时向量是英文模型、只能靠 TF-IDF 兜底；换成中文 embedding
+    后向量一路变强了，权重也要跟着改（见 README 实测表）。
+    分数只用于排序展示，不代表置信度。
     """
 
-    def __init__(self, chroma, tfidf):
+    def __init__(self, chroma, tfidf, chroma_weight=2.0, tfidf_weight=1.0):
         self.chroma = chroma
         self.tfidf = tfidf
+        self.chroma_weight = chroma_weight
+        self.tfidf_weight = tfidf_weight
 
     def search(self, query, k=5):
         rrf = {}
         order = {}
-        for weight, retr in ((1.0, self.chroma), (2.0, self.tfidf)):
+        for weight, retr in ((self.chroma_weight, self.chroma), (self.tfidf_weight, self.tfidf)):
             try:
                 results = retr.search(query, k=10)
             except Exception:
@@ -153,6 +161,32 @@ class HybridRetriever:
 
 # ---------------- 自动选择 ----------------
 
+def _load_embedder_for_index(base_dir):
+    """按 vector_index.json 的记录重建建索引时用的 embedder。"""
+    meta_path = base_dir / "vector_index.json"
+    if not meta_path.exists():
+        return None, "chroma-default"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    name = meta.get("embedder", "chroma-default")
+    if name.startswith("local:"):
+        from embeddings import LocalChineseEmbedder
+
+        return LocalChineseEmbedder(), name
+    if name.startswith("siliconflow:"):
+        from embeddings import SiliconFlowEmbedder
+        import os
+
+        key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError(
+                "索引是用 SiliconFlow bge-m3 建的，但现在没有 SILICONFLOW_API_KEY，"
+                "查和建必须用同一个 embedding 模型。请在 .env 里填 key，"
+                "或重新运行 python ingest.py 用本机模型重建索引。"
+            )
+        return SiliconFlowEmbedder(key), name
+    return None, "chroma-default"
+
+
 def available_backends():
     """返回本机可用的后端列表（按优先顺序）。"""
     backends = []
@@ -169,18 +203,22 @@ def available_backends():
     return backends
 
 
-def get_retriever(base_dir):
+def get_retriever(base_dir, chroma_weight=2.0, tfidf_weight=1.0):
     """按已建好的索引选择检索器：优先 Chroma，否则 TF-IDF。"""
     base_dir = Path(base_dir)
     has_chroma = (base_dir / "chroma_db").exists()
     has_tfidf = (base_dir / "tfidf_index.json").exists()
     if has_chroma and has_tfidf:
+        embedder, _ = _load_embedder_for_index(base_dir)
         return "hybrid", HybridRetriever(
-            ChromaRetriever(base_dir / "chroma_db"),
+            ChromaRetriever(base_dir / "chroma_db", embedder=embedder),
             TfidfRetriever(base_dir / "tfidf_index.json").load(),
+            chroma_weight=chroma_weight,
+            tfidf_weight=tfidf_weight,
         )
     if has_chroma:
-        return "chroma", ChromaRetriever(base_dir / "chroma_db")
+        embedder, _ = _load_embedder_for_index(base_dir)
+        return "chroma", ChromaRetriever(base_dir / "chroma_db", embedder=embedder)
     if has_tfidf:
         return "tfidf", TfidfRetriever(base_dir / "tfidf_index.json").load()
     raise FileNotFoundError(
@@ -188,7 +226,7 @@ def get_retriever(base_dir):
     )
 
 
-def build_index(base_dir, chunks, prefer="chroma"):
+def build_index(base_dir, chunks, prefer="chroma", embedder=None, embedder_name=""):
     """建索引。默认两套都建（Chroma 向量 + TF-IDF），查询时混合检索；
     Chroma 不可用时只建 TF-IDF 并明确说明。"""
     base_dir = Path(base_dir)
@@ -196,8 +234,15 @@ def build_index(base_dir, chunks, prefer="chroma"):
     built = []
     if prefer == "chroma":
         try:
-            n = ChromaRetriever(base_dir / "chroma_db").build(chunks)
+            n = ChromaRetriever(base_dir / "chroma_db", embedder=embedder).build(chunks)
             built.append("chroma")
+            (base_dir / "vector_index.json").write_text(
+                json.dumps(
+                    {"embedder": embedder_name or "chroma-default", "chunks": n},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
         except Exception as e:
             tried.append(f"chroma 失败：{e}")
     try:
