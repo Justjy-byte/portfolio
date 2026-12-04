@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# 生成文件（启动时自动产生，不提交）
+model.pkl
+predictions.db
+# 系统文件
+.DS_Store

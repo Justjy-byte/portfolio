@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>葡萄酒分类预测服务</title>
+<style>
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; }
+  p.note { color: #666; font-size: .9rem; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; }
+  label { display: flex; flex-direction: column; font-size: .9rem; gap: .2rem; }
+  input { padding: .45rem .6rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 6px; }
+  button { grid-column: 1 / -1; padding: .7rem; font-size: 1rem; border: 0; border-radius: 6px;
+           background: #6d28d9; color: #fff; cursor: pointer; }
+  button:hover { background: #5b21b6; }
+  #result { margin-top: 1rem; padding: 1rem; border: 1px solid #ddd; border-radius: 8px;
+            background: #fafafa; white-space: pre-wrap; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .85rem; }
+  th, td { border: 1px solid #ddd; padding: .35rem .5rem; text-align: left; }
+  .row { display: flex; gap: .5rem; margin-top: 1rem; }
+  .row button { flex: 1; background: #eee; color: #222; }
+</style>
+</head>
+<body>
+<h1>葡萄酒分类预测</h1>
+<p class="note">学校项目：把课程里的葡萄酒分类随机森林模型做成了一个后端服务。
+输入 13 个化学特征，返回预测类别（class_0 / class_1 / class_2）和各类概率，
+每次预测都会记到数据库里。下方默认值是数据集中第一行样本（真实类别 class_0）。</p>
+
+<form id="form"></form>
+<div class="row">
+  <button type="button" id="fill">填入示例数据</button>
+  <button type="button" id="refresh">刷新历史记录</button>
+</div>
+<div id="result">还没有预测结果。</div>
+
+<h2>最近预测记录</h2>
+<table>
+  <thead><tr><th>时间（UTC）</th><th>预测类别</th><th>概率</th></tr></thead>
+  <tbody id="history"><tr><td colspan="3">暂无记录</td></tr></tbody>
+</table>
+
+<script>
+const FEATURES = ["alcohol","malic_acid","ash","alcalinity_of_ash","magnesium",
+  "total_phenols","flavanoids","nonflavanoid_phenols","proanthocyanins",
+  "color_intensity","hue","od280_od315","proline"];
+// 数据集第一行（真实类别 class_0），仅作示例默认值
+const EXAMPLE = [13.2484,2.5927,2.7571,23.3606,69.6229,1.7921,1.9943,0.3639,1.1970,4.6692,1.0143,3.3481,541.8071];
+
+const form = document.getElementById("form");
+FEATURES.forEach((name, i) => {
+  const label = document.createElement("label");
+  label.textContent = name;
+  const input = document.createElement("input");
+  input.type = "number"; input.step = "any"; input.required = true;
+  input.name = name; input.value = EXAMPLE[i];
+  label.appendChild(input);
+  form.appendChild(label);
+});
+const submit = document.createElement("button");
+submit.type = "submit"; submit.textContent = "预测";
+form.appendChild(submit);
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const features = {};
+  new FormData(form).forEach((v, k) => { if (FEATURES.includes(k)) features[k] = parseFloat(v); });
+  const res = await fetch("/predict", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({features})
+  });
+  const data = await res.json();
+  document.getElementById("result").textContent =
+    res.ok ? JSON.stringify(data, null, 2) : ("请求失败：" + JSON.stringify(data));
+  loadHistory();
+});
+
+document.getElementById("fill").addEventListener("click", () => {
+  FEATURES.forEach((name, i) => { form.elements[name].value = EXAMPLE[i]; });
+});
+document.getElementById("refresh").addEventListener("click", loadHistory);
+
+async function loadHistory() {
+  const res = await fetch("/history?limit=10");
+  const rows = await res.json();
+  const tbody = document.getElementById("history");
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="3">暂无记录</td></tr>'; return; }
+  tbody.innerHTML = rows.map(r =>
+    `<tr><td>${r.created_at}</td><td>class_${r.predicted_class}</td>` +
+    `<td>${JSON.stringify(r.probabilities)}</td></tr>`).join("");
+}
+loadHistory();
+</script>
+</body>
+</html>
