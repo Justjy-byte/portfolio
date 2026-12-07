@@ -1,0 +1,22 @@
+{
+  "base_model": "models/Qwen2.5-0.5B-Instruct",
+  "dtype": "bfloat16",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "epochs": 1,
+  "lr": 0.0002,
+  "batch": 1,
+  "grad_accum": 4,
+  "max_len": 512,
+  "train_examples": 122,
+  "trainable_params": 540672,
+  "total_params": 494573440,
+  "trainable_pct": 0.1093,
+  "training_seconds": 761.9,
+  "device": "CPU"
+}

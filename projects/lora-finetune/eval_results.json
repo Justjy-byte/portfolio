@@ -1,0 +1,935 @@
+{
+  "summary": {
+    "n_prompts": 20,
+    "base_done": 20,
+    "lora_done": 20,
+    "base_total": 40,
+    "lora_total": 78,
+    "max_total": 100,
+    "base_mean": 2.0,
+    "lora_mean": 3.9,
+    "base_format_ok": 9,
+    "lora_format_ok": 6
+  },
+  "results": [
+    {
+      "keywords": "wireless Bluetooth earbuds, noise cancelling, 30h battery, waterproof IPX5, charging case",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "battery",
+          "noise",
+          "charging",
+          "bluetooth",
+          "wireless",
+          "earbuds",
+          "ipx",
+          "case",
+          "cancelling",
+          "waterproof"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Wireless Bluetooth Earbuds with Noise Cancelling Technology\n\nKey Features:\n\n1. **Noise-Cancelling Technology**: Our earbuds feature advanced noise-cancelling technology that reduces background noise and enhances your listening experience.\n\n2. **30 Hours of Battery Life**: With a long-lasting battery life of up to 30 hours, you can enjoy uninterrupted music or calls without worrying about running out of power.\n\n3. **Waterproof IPX5 Design**: The earbuds are designed to withstand water resistance up to IPX5, ensuring they're perfect for outdoor activities like swimming or snorkeling.\n\n4. **Charging Case Included**: We've included a convenient charging case to keep your earbuds charged easily and conveniently.\n\n5. **Versatile Use Cases**: Ideal for various activities such as hiking, camping, and even while on the go during meetings or work sessions.\n\nPrice: $[Price in USD]\n\n---\n\nThis product list provides a comprehensive overview of the key features, benefits, and pricing information for the wireless Bluetooth"
+    },
+    {
+      "keywords": "running shoes, lightweight, breathable mesh, cushioned sole, men women",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 460,
+        "keyword_hits": [
+          "running",
+          "lightweight",
+          "shoes",
+          "breathable",
+          "mesh",
+          "cushioned",
+          "sole"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Running Shoes with Lightweight Mesh and Cooled Sole**\n\nAre you looking for a stylish and comfortable pair of running shoes that can help you achieve your goals? Look no further! Our running shoes are designed to provide excellent support while keeping you cool and fresh.\n\n### Key Features:\n\n- **Lightweight Mesh**: The breathable mesh upper provides excellent comfort and ventilation, making it perfect for any workout or run.\n- **Cooled Sole**: The cushioned sole offers exceptional shock absorption, ensuring you feel secure and supported during every step.\n- **Men's and Women's Sizes**: We offer both men's and women's sizes to fit all body types and preferences.\n\n### Description:\n\nOur running shoes are crafted from high-quality materials that not only enhance your performance but also protect your feet. The lightweight mesh upper ensures optimal airflow, while the cooled sole delivers superior shock absorption, providing a smooth and comfortable experience throughout your runs.\n\nWhether you're training for a marathon or simply looking for a great way to stay active, our running shoes are the perfect choice. Experience the difference"
+    },
+    {
+      "keywords": "air purifier, HEPA filter, large room, quiet sleep mode, activated carbon",
+      "model": "base",
+      "score": 1,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "mode",
+          "room",
+          "carbon",
+          "filter",
+          "hepa",
+          "air",
+          "activated",
+          "purifier",
+          "quiet",
+          "sleep",
+          "large"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**[Title] Air Purifier with HEPA Filter and Quiet Sleep Mode - Large Room**\n\nIntroducing the **Air Purifier with HEPA Filter and Quiet Sleep Mode**, designed to keep your home clean and your peace of mind at the same time! This powerful device is perfect for those who want to breathe easier while sleeping.\n\n### Key Features:\n\n- **HEPA Filter**: The advanced HEPA (High Efficiency Particulate Air) filter captures 99.97% of airborne particles as small as 0.3 microns, ensuring a cleaner indoor environment.\n- **Quiet Sleep Mode**: With this feature, you can enjoy a peaceful night's rest without disturbing others. The low noise level helps you get better quality sleep.\n- **Large Room**: Ideal for rooms that are too small for a standard air purifier, this model offers ample space for placement.\n- **Activated Carbon**: A unique feature that not only filters out allergens but also removes odors, making it a versatile choice for both residential and commercial settings.\n\n### Description"
+    },
+    {
+      "keywords": "blender, personal, 20 oz, portable, USB rechargeable, smoothie maker",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "smoothie",
+          "portable",
+          "usb",
+          "maker",
+          "rechargeable",
+          "blender"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Portable Blender with USB Rechargeable - Smoothie Maker\n\nKey Features:\n\n1. **20 oz Capacity**: The blender is designed to hold up to 20 servings of smoothies.\n\n2. **Portable Design**: This blender is compact and easy to carry around, making it perfect for busy lifestyles or on-the-go activities.\n\n3. **USB Rechargeable Battery**: The blender comes equipped with a built-in USB rechargeable battery that allows you to use your blender without needing to plug it into a power source.\n\n4. **Smoothie Maker Functionality**: With its smoothie maker function, you can easily blend your favorite fruits and vegetables into delicious smoothies right from the blender.\n\n5. **Easy Setup**: The blender's user-friendly design makes it simple to set up and start blending your smoothies immediately.\n\n6. **Versatile Use Cases**: Ideal for both home cooks and professional chefs alike, this blender is versatile enough to handle various recipes and tasks.\n\n7. **Lightweight Construction**: Made from high-quality materials,"
+    },
+    {
+      "keywords": "insulated water bottle 32oz steel flask leak proof vacuum double wall",
+      "model": "base",
+      "score": 1,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "leak",
+          "bottle",
+          "vacuum",
+          "insulated",
+          "proof",
+          "wall",
+          "steel",
+          "double",
+          "water",
+          "flask"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**Title:** Insulated Water Bottle with Steel Flask and Vacuum Technology\n\nKey Features:\n\n- **Insulated Design:** The bottle is made of high-quality, durable stainless steel, providing excellent insulation to keep your drinks cold and cool.\n\n- **Leak Proof:** The bottle has a triple-layer design that includes a vacuum-sealed top and bottom, ensuring that no air leaks through the bottle's interior.\n\n- **Vacuum Technology:** The bottle features a unique vacuum technology that helps maintain the temperature inside the bottle at all times, preventing condensation and keeping your drink fresh.\n\n- **Double Wall Construction:** The bottle is constructed with two layers of glass, creating a double-wall structure that protects against dust and debris while still allowing easy access to the contents.\n\n- **Easy to Use:** The bottle comes with a convenient lid that can be opened easily, making it easy to use and store.\n\n- **Versatile:** This insulated water bottle is perfect for both hot and cold drinks, as well as for sports drinks, energy drinks, and more.\n\nPrice: $"
+    },
+    {
+      "keywords": "LED table lamp dimmable eye protection USB charger folding",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "dimmable",
+          "lamp",
+          "led",
+          "eye",
+          "usb",
+          "table"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Durable and Eye-Protecting LED Table Lamp with Dimmable Function\n\nKey Features:\n\n1. **LED Technology**: The LED lamp provides a bright, long-lasting light source that is both energy-efficient and environmentally friendly.\n\n2. **Dimmable Function**: The lamp comes equipped with a dimmer switch, allowing you to adjust the brightness of the light as needed, ensuring optimal viewing conditions.\n\n3. **USB Charging Port**: The lamp features a built-in USB charging port, making it easy to charge your devices while you work or study.\n\n4. **Foldable Design**: The lamp has a foldable design, which makes it convenient to store and transport, especially when traveling.\n\n5. **Compact Size**: With its compact size, the lamp fits easily into any table setting without taking up too much space.\n\n6. **Durability**: The lamp is made from high-quality materials, ensuring durability and longevity.\n\n7. **Power Supply**: The lamp uses a 9V battery, providing enough power to operate for several hours on"
+    },
+    {
+      "keywords": "non slip exercise yoga mat thick TPE eco strap",
+      "model": "base",
+      "score": 1,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "thick",
+          "exercise",
+          "yoga",
+          "non",
+          "strap",
+          "tpe",
+          "mat",
+          "slip",
+          "eco"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Non-Slip Exercise Yoga Mat with Thick TPE Eco Strap\n\nKey Features:\n\n- **Non-Slip Surface:** The mat is made of a durable, non-slip material that ensures your feet stay secure and comfortable during exercises.\n\n- **Thick TPE Eco Strap:** The TPE strap provides extra support and stability, making it easy to move around while exercising without any discomfort or strain on your joints.\n\n- **Eco-Friendly Materials:** Made from sustainable materials like bamboo and recycled plastic, this mat is environmentally friendly and cost-effective.\n\n- **Adjustable Height:** The mat can be adjusted to fit different foot sizes, ensuring a perfect fit for all users.\n\n- **Easy to Use:** The grip system makes it simple to use, even for beginners, thanks to its ergonomic design.\n\n- **Versatile:** This mat is suitable for various types of exercises, including yoga, Pilates, and stretching.\n\n- **Waterproof:** The mat is water-resistant, so you can enjoy your workouts without worrying about getting wet.\n\n- **"
+    },
+    {
+      "keywords": "10000 mAh portable battery charger USB-C fast charge light",
+      "model": "base",
+      "score": 1,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "mah",
+          "charge",
+          "fast",
+          "portable",
+          "usb",
+          "charger",
+          "battery",
+          "light"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** 10000mAh Portable Battery Charger with Fast Charge and Light\n\nKey Features:\n\n- **10000mAh Capacity:** This charger is designed to provide a long-lasting power supply, ensuring you have enough energy to keep your devices running smoothly.\n\n- **Fast Charging Technology:** The charger features a fast charging technology that allows you to quickly recharge your device from 0% to 100%, saving you time and effort.\n\n- **Lighting System:** The charger comes equipped with a built-in LED light, which helps you stay focused while charging your device.\n\n- **USB-C Port:** The charger supports both USB-C and Lightning ports, making it easy to connect to any device that has a USB-C port or a compatible Lightning port.\n\n- **Power Delivery:** The charger delivers up to 100W of power, allowing you to charge multiple devices simultaneously without any issues.\n\n- **Battery Management:** The charger uses advanced battery management algorithms to ensure optimal performance and reduce the risk of overheating.\n\n- **"
+    },
+    {
+      "keywords": "ceramic mug set 4 pieces 12oz dishwasher safe modern",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "dishwasher",
+          "pieces",
+          "modern",
+          "mug",
+          "ceramic",
+          "safe"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**Title:** Modern Ceramic Mug Set with 4 Pieces - Dishwasher Safe\n\nKey Features:\n\n1. **Modern Design**: Each piece of this ceramic mug set is crafted from high-quality, durable ceramic material that's both sleek and functional.\n\n2. **Dishwasher Safe**: Designed to withstand the rigors of a dishwasher, these mugs are perfect for those who love their dishes clean but still want to enjoy them.\n\n3. **Versatile Use**: The set includes four different sizes of mugs, each designed to fit various dish sizes, making it easy to mix and match for your cooking needs.\n\n4. **Easy Cleaning**: Made with non-stick coating on the bottom, these mugs are easy to clean without leaving streaks or residue behind.\n\n5. **Stainless Steel Base**: The base of each mug is made of stainless steel, ensuring durability and longevity.\n\n6. **Color Variety**: Comes in a variety of colors including black, white, and silver, providing you with a choice of color options to suit any decor.\n\n7"
+    },
+    {
+      "keywords": "15.6 inch laptop bag water resistant USB port anti theft",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 582,
+        "keyword_hits": [
+          "bag",
+          "theft",
+          "port",
+          "resistant",
+          "usb",
+          "laptop",
+          "water",
+          "anti"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**[Product Title] - 15.6 Inch Laptop Bag with Water Resistance, USB Port, and Anti-Theft**\n\n**Features:**\n- **15.6-inch Wide Screen**: Perfect for all your work or entertainment needs.\n- **Water Resistant Design**: Protects your laptop from spills and drops.\n- **USB Port Included**: Ideal for charging devices like smartphones and tablets.\n- **Anti-theft Protection**: Secure your laptop by preventing unauthorized access.\n\n**Description:**\nExperience the ultimate convenience with our 15.6-inch laptop bag designed to protect your device while keeping it secure. This bag is equipped with a water-resistant design that ensures your laptop remains dry even when wet. It also features a USB port that allows you to charge your devices easily. The included anti-theft feature keeps your belongings safe, ensuring peace of mind whenever you're away from home.\n\n**Price:** $XX (USD)\n\n---\n\nPlease note that prices may vary based on location and availability. For the most accurate pricing, please contact our customer service"
+    },
+    {
+      "keywords": "RGB mechanical keyboard 75 percent hot swappable wireless compact",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 738,
+        "keyword_hits": [
+          "mechanical",
+          "hot",
+          "rgb",
+          "wireless",
+          "compact",
+          "keyboard",
+          "swappable"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** RGB Mechanical Keyboard with 75% Hot Swappable Wireless Compact\n\n**Key Features:**\n- RGB LED backlighting for enhanced visual feedback\n- 75% hot-swappable design for easy replacement of individual keys\n- Wireless connectivity for quick and convenient switching between keyboards\n- Compact size for portability and ease of use\n\n**Description:**\nExperience the ultimate gaming experience with our RGB Mechanical Keyboard. This keyboard features a sleek, ergonomic design that is both stylish and functional. With its 75% hot-swappable design, you can easily replace individual keys without having to remove the entire keyboard. The wireless connectivity ensures that you can switch between keyboards quickly and easily, making it ideal for gamers who need to travel or work from different locations.\n\n**Price:** $XX (USD)\n\n---\n\nNote: Prices may vary depending on your location and store. Please check the availability and pricing directly with the retailer. **Disclaimer**: This product is not intended for use by children under the age of 16. Always ensure proper supervision when"
+    },
+    {
+      "keywords": "kitchen knives 5 piece stainless steel ergonomic gift box",
+      "model": "base",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 314,
+        "keyword_hits": [
+          "kitchen",
+          "gift",
+          "ergonomic",
+          "box",
+          "steel",
+          "stainless",
+          "knives",
+          "piece"
+        ],
+        "n_titles": 1
+      },
+      "output": " Gift Box: A set of five professional-grade kitchen knives, each with a unique design and ergonomic handle to ensure comfort during use. The stainless steel material is durable and resistant to rust. The box features a spacious interior that can hold up to five knives without any damage. The box also includes a label with instructions on how to properly store and care for the knives. This gift box is perfect for anyone looking for a high-quality set of kitchen knives. \nPrice: $<price>\n\nTitle: Kitchen Knives Set - 5 Piece Stainless Steel Ergonomic Gift Box\n\nKey Features:\n\n1. Five Professional-Grade Kitchen Knives\n2. Ergonomic Handle Design\n3. Durable Stainless Steel Material\n4. Comfortable Use Experience\n5. Spacious Interior for Up to 5 Knives\n\nDescription: \n\nThe Kitchen Knives Set is a premium selection of five professional-grade kitchen knives designed specifically for those who enjoy using them in their daily life. Each knife comes with its own unique design and ergonomic handle to ensure maximum comfort while cutting, slicing, or chopping food. The stainless steel"
+    },
+    {
+      "keywords": "lightweight breathable running shoes cushioned mesh men women",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 780,
+        "keyword_hits": [
+          "running",
+          "lightweight",
+          "shoes",
+          "breathable",
+          "mesh"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Lightweight, Breathable Running Shoes with Mesh Cushioning\n\nKey Features:\n\n- Lightweight design for easy movement and comfort\n- Breathable mesh upper for optimal airflow\n- Soft, supportive cushioning for a comfortable fit\n- Durable construction to withstand daily wear\n- Adjustable straps for custom fit\n- Quick-drying technology for quick recovery after runs\n\nDescription: These lightweight, breathable running shoes are designed specifically for runners who need support while also enjoying their favorite activities like running. The mesh upper provides excellent breathability, allowing you to breathe comfortably during your runs without feeling闷 or uncomfortable. The soft, supportive cushioning ensures that you feel supported throughout your journey, making it easier on your feet and joints.\n\nPrice: $XX (USD)\n\n---\n\nNote: Prices may vary depending on location and availability. Please check prices directly from the seller's website. **Disclaimer**: This product is not intended for use by children under 8 years old. Always ensure proper footwear fits properly before wearing. **Additional Information**: For more information about this product"
+    },
+    {
+      "keywords": "silent ergonomic wireless mouse rechargeable DPI adjustable",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "adjustable",
+          "ergonomic",
+          "wireless",
+          "mouse",
+          "dpi",
+          "rechargeable",
+          "silent"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Silent Ergonomic Wireless Mouse with Adjustable DPI and DPI Adjustability\n\nKey Features:\n\n1. **Silent Operation**: The mouse is designed to operate quietly, reducing noise pollution in your workspace.\n\n2. **Ergonomic Design**: The mouse features a comfortable grip that provides excellent support without adding bulk to your hands.\n\n3. **Adjustable DPI**: The mouse comes with a built-in DPI adjustment feature, allowing you to fine-tune the precision of your clicks and touches.\n\n4. **Wireless Connectivity**: The mouse is powered by a rechargeable battery, ensuring long-lasting performance even when not in use.\n\n5. **Compact Size**: The mouse is compact enough to fit comfortably in any workspace, making it easy to carry around.\n\n6. **Durability**: The mouse is made from high-quality materials that are durable and resistant to wear and tear.\n\n7. **Battery Life**: The rechargeable battery lasts up to 8 hours on a single charge, providing ample time for work or play sessions.\n\n8. **Multiple Buttons**: The"
+    },
+    {
+      "keywords": "retractable dog lead 16ft reflective tangle free small medium",
+      "model": "base",
+      "score": 3,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 173,
+        "keyword_hits": [
+          "reflective",
+          "lead",
+          "retractable",
+          "dog",
+          "tangle",
+          "medium",
+          "free",
+          "small"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**Title:** Retractable Dog Lead with Reflective Tangle\n\nKey Features:\n\n1. **Adjustable Length**: The retractable dog lead is designed to be easily adjusted, ensuring it fits comfortably and securely around your dog's neck.\n\n2. **Reflective Design**: The lead features a durable reflective material that enhances visibility when you're walking or playing with your pet.\n\n3. **Tangle-Free Design**: This design eliminates the tangles that can occur from using regular dog leads, making them easier to manage and less likely to get tangled up.\n\n4. **Small, Medium, Large Sizes Available**: Choose from three sizes (small, medium, large) to fit different body types and needs of your furry friend.\n\n5. **Easy to Use**: The retractable design makes it easy to use, even for beginners who may not have much experience with dog leads.\n\nDescription: Whether you're looking for a stylish and functional dog lead or simply want one that will keep your pet safe and comfortable, our retractable dog lead is the perfect choice."
+    },
+    {
+      "keywords": "soy wax scented candles lavender vanilla 4 pack long burn gift",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 743,
+        "keyword_hits": [
+          "vanilla",
+          "long",
+          "soy",
+          "wax",
+          "gift",
+          "scented",
+          "burn",
+          "candles",
+          "lavender"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: $<price>\n\n---\n\n**Title:** Lavender and Vanilla Soy Wax Scented Candles - Long Burn Gift\n\nKey Features:\n\n- 4 Pack of Soy Wax Scented Candles\n- Lavender and Vanilla Scent\n- Long Burn Time\n- Easy to Use\n\nDescription: \n\nExperience the perfect blend of lavender and vanilla scents in our 4-pack of soy wax candle. Each candle is crafted with high-quality soy wax, ensuring a long-lasting burn time that will last all day long. Our candles are made with care and are designed to be easy to use, making them ideal for those who want to enjoy their favorite scents without any hassle.\n\nPrice: $69.99\n\n---\n\nThis product listing includes key features such as the number of candles in the pack (4), the scent options (lavender and vanilla), the burn time, and the price. The description provides a clear overview of what the product offers, including its benefits and pricing. The title also gives a brief idea of the product's name. Finally, the price is clearly stated"
+    },
+    {
+      "keywords": "adjustable dumbbells quick dial 5 to 52.5 lbs home gym space saving",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 705,
+        "keyword_hits": [
+          "dumbbells",
+          "saving",
+          "space",
+          "gym",
+          "adjustable",
+          "home",
+          "dial",
+          "quick"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**Title:** Adjustable Dumbbells - Quick Dial 5 to 52.5 lbs Home Gym Space Saving\n\n**Key Features:**\n- Adjustable weight capacity from 5 to 52.5 lbs\n- Quick dial system for easy setup and removal\n- Lightweight design for portability\n- Compact size for storage in a home gym or office space\n\n**Description:**\nExperience the convenience of your home gym with our adjustable dumbbells! Our quick-dial system allows you to easily adjust the weight capacity, making it perfect for those who need extra room but don't want to spend too much money on additional equipment.\n\nOur lightweight materials ensure that these dumbbells are both durable and portable, making them ideal for use in various workout routines. Whether you're working out at home or in a professional setting, our adjustable dumbbells will help you achieve your fitness goals more efficiently.\n\n**Price:** $XX (in USD)\n\n---\n\nThis product listing includes all the necessary information to create an effective Amazon product description. The title is"
+    },
+    {
+      "keywords": "HEPA air purifier large room quiet carbon filter sleep mode",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "mode",
+          "room",
+          "carbon",
+          "filter",
+          "air",
+          "purifier",
+          "quiet",
+          "sleep",
+          "large",
+          "hepa"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Quiet and Efficient HEPA Air Purifier with Large Room\n\nKey Features:\n\n1. **High-Quality HEPA Filter**: The HEPA air purifier uses a high-quality, advanced filter that captures 99.97% of airborne particles at least 0.3 microns.\n\n2. **Quiet Operation**: The device is designed to operate quietly, reducing noise levels by up to 60 decibels compared to other models.\n\n3. **Large Room Mode**: This feature allows you to use the air purifier in any room without disturbing your sleeping partner or family members.\n\n4. **Carbon Filter**: A specially designed carbon filter removes odors and allergens from the air, making it ideal for bedrooms and living spaces.\n\n5. **Sleep Mode**: When turned on, this mode reduces noise and provides a more comfortable sleep environment.\n\n6. **Compact Design**: The compact size makes it easy to install and maintain, ensuring efficient operation even in small rooms.\n\n7. **Easy Cleaning**: The air purifier comes with"
+    },
+    {
+      "keywords": "folding lightweight baby stroller one hand fold basket canopy",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 0,
+        "keyword_hits": [
+          "lightweight",
+          "folding",
+          "one",
+          "canopy",
+          "fold",
+          "baby",
+          "hand",
+          "stroller"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in USD>\n\n---\n\n**Title:** Foldable Lightweight Baby Stroller with One-Handed Folding Canopy\n\nKey Features:\n\n1. **Foldable Design**: The stroller is designed to be easily folded and stored, making it perfect for travel or when you're not using it.\n\n2. **One-Handed Folding Canopy**: This feature allows you to carry your child's backpack or other items without having to reach down from above, which can be especially useful if you have a small child who needs extra space.\n\n3. **Easy Storage**: The stroller comes with a sturdy canopy that folds up neatly, keeping everything contained and organized.\n\n4. **Versatile Use**: Ideal for both short trips and longer journeys, this stroller is great for families on the go.\n\n5. **Lightweight Construction**: Made of durable materials, this stroller is easy to transport and maintain, ensuring it lasts for years of use.\n\n6. **Compact Size**: With its compact design, it fits comfortably in any car trunk or suitcase, making it ideal for various travel scenarios"
+    },
+    {
+      "keywords": "hanging toiletry bag waterproof organizer large capacity travel",
+      "model": "base",
+      "score": 2,
+      "details": {
+        "has_title": false,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 820,
+        "keyword_hits": [
+          "hanging",
+          "travel",
+          "bag",
+          "toiletry",
+          "capacity",
+          "large",
+          "organizer",
+          "waterproof"
+        ],
+        "n_titles": 0
+      },
+      "output": " \nPrice: <price in dollars>\n\n---\n\n**Title:** Large Capacity Travel Waterproof Hanging Toiletry Bag Organizer\n\nKey Features:\n\n- **Large Capacity**: Perfect for carrying a variety of toiletries and personal items.\n- **Waterproof Design**: Ensures your belongings stay dry, even when wet.\n- **Travel-friendly**: Compact size makes it easy to carry on the go.\n\nDescription:\n\nExperience the convenience of a travel tote with our large capacity waterproof hanging toiletry bag organizer. This versatile tool is perfect for storing everything from makeup to skincare products, ensuring you always have what you need on hand. With its durable construction and easy-to-use design, this bag is ideal for both casual and formal outings.\n\nPrice: $XX (in USD)\n\n---\n\nThis listing provides a clear description of the product, key features, price, and highlights the benefits of using a waterproof hanging toiletry bag organizer. The title succinctly summarizes the main selling point while including relevant keywords that can help potential customers find the product easily. The detailed description gives readers a comprehensive understanding of the product's capabilities and value proposition. Finally"
+    },
+    {
+      "keywords": "wireless Bluetooth earbuds, noise cancelling, 30h battery, waterproof IPX5, charging case",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 617,
+        "keyword_hits": [
+          "battery",
+          "noise",
+          "charging",
+          "bluetooth",
+          "wireless",
+          "earbuds",
+          "ipx",
+          "case",
+          "cancelling",
+          "waterproof"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Wireless Bluetooth Earbuds with Noise Cancelling and 30 Hours of Battery Life - Waterproof and Shockproof\nKey Features:\n- Noise-Cancelling technology for a better listening experience\n- 30 hours of battery life on a single charge\n- Water-resistant design to keep your ears dry in all weather conditions\n- IPX5 rating for protection against water and dust\n- Easy-to-use charging case for portability\nDescription: Enjoy a comfortable and immersive audio experience with our wireless Bluetooth earbuds. With noise cancellation, you can enjoy music without any background noise. The 30-hour battery life means you'll have plenty of time to listen to your favorite tunes. Our waterproof design keeps your ears safe from water and dust, so you can rock out wherever you go. And with an IPX5 rating, you can be sure that your ears are protected during any outdoor activity. Get yours today! Title: Wireless Bluetooth Earbuds with Noise Cancelling and 30 Hours of Battery Life - Waterproof and Shockproof\nKey Features:\n- Noise-Cancelling"
+    },
+    {
+      "keywords": "running shoes, lightweight, breathable mesh, cushioned sole, men women",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 648,
+        "keyword_hits": [
+          "running",
+          "lightweight",
+          "shoes",
+          "breathable",
+          "mesh",
+          "cushioned",
+          "sole"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Men's Lightweight Running Shoes with Breathable Mesh and Cushioned Sole - Comfort and Style in One!\nKey Features:\n1. Lightweight design for easy on/off training sessions\n2. Breathable mesh upper for comfort during long runs\n3. Cushioned sole provides a smooth ride\n4. Adjustable straps for comfortable fit\n5. Slip-on design for quick access to your feet\nDescription: Discover the perfect pair of running shoes that will help you reach your goals! Made from durable materials, these shoes are designed to keep you cool and comfortable while you run. The lightweight design makes them great for longer workouts, and the breathable mesh upper keeps you cool and dry. Plus, the cushioned sole offers a smooth ride that won't make you feel like you're wearing a banana peel. Step into the future of running with these lightweight, breathable shoes. #runningshoes #comfort #style #fitness #men #women #runners #cool #coolfoot #slip-ons #sneakers #running #runningwear #runninggear #runningtricks #runninggoals #runningfun"
+    },
+    {
+      "keywords": "air purifier, HEPA filter, large room, quiet sleep mode, activated carbon",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 464,
+        "keyword_hits": [
+          "mode",
+          "room",
+          "carbon",
+          "filter",
+          "hepa",
+          "air",
+          "activated",
+          "purifier",
+          "quiet",
+          "sleep",
+          "large"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Air Purifier with HEPA Filter and Quiet Sleep Mode - Large Room Air Quality System\nKey Features:\n1. HEPA filter captures 99.97% of airborne particles up to 0.3 microns\n2. Quiet sleep mode reduces noise by as much as 60 decibels\n3. Activated carbon filters reduce odors and improve indoor air quality\n4. Compact design makes it easy to install in any room\n5. Easy-to-use remote control allows you to adjust settings from anywhere\n\nDescription: The Air Purifier with HEPA Filter and Quiet Sleep Mode is a compact system that can clean your home's air while you're sleeping. With its powerful HEPA filter, this air purifier captures 99.97% of airborne particles up to 0.3 microns, reducing dust, pollen, and other allergens. Its quiet sleep mode reduces noise by as much as 60 decibels, making it perfect for those who need a peaceful night's rest. The activated carbon filter removes odors and improves indoor"
+    },
+    {
+      "keywords": "blender, personal, 20 oz, portable, USB rechargeable, smoothie maker",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 558,
+        "keyword_hits": [
+          "smoothie",
+          "personal",
+          "portable",
+          "usb",
+          "maker",
+          "rechargeable",
+          "blender"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Blender Portable Personal 20oz Smoothie Maker with USB Rechargeable - Smoothies, Smoothies, Everywhere!\nKey Features:\n- Portable and easy to carry\n- 20 oz capacity for a smoothie maker\n- USB rechargeable battery for convenience\n- Easy-to-use design with a touch screen display\n- Multiple modes for different types of smoothies\n- Great for busy mornings or after-work parties\n- Comes with a reusable silicone spatula for clean-up\nDescription: This blender is perfect for those who want a portable smoothie maker that's also convenient to use. With its 20 oz capacity, you can make smoothies anytime, anywhere! The USB rechargeable battery keeps your smoothie maker charged for hours, making it perfect for busy mornings or after work parties. It has multiple modes so you can choose the right one for your needs. And best of all, it comes with a reusable silicone spatula for easy cleanup. Perfect for busy mornings or after work parties. Title: 20oz Portable Blender with USB Rechargeable - Smoothies"
+    },
+    {
+      "keywords": "insulated water bottle 32oz steel flask leak proof vacuum double wall",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 677,
+        "keyword_hits": [
+          "leak",
+          "bottle",
+          "vacuum",
+          "insulated",
+          "proof",
+          "wall",
+          "steel",
+          "double",
+          "water",
+          "flask"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Insulated Water Bottle with Steel Flask - Leak Proof, Vacuum Double Wall, 32 oz Capacity\nKey Features:\n- Insulated to keep your drinks warm and cool\n- Steel flask for a secure seal\n- Leak-proof design to prevent leaks\n- Vacuum double-wall construction for extra protection\n- 32 oz capacity for convenience\nDescription: Enjoy hot or cold drinks in this insulated water bottle with a steel flask that's leak-proof and vacuum double-walled. It keeps your drinks warm and cool, so you can stay cozy all day long. Perfect for work meetings, family gatherings, or any time when you need a quick drink. With its 32 oz capacity, it's perfect for everyday use. Don't forget to add a reusable straw for added convenience. This insulated water bottle is made of high-quality materials and designed to last. Whether you're on the go or at home, this water bottle will keep your drinks safe and ready for you. Try it out today! Title: Stainless Steel Water Bottle with 32 Oz Capacity, Leakproof, Vacuum Double"
+    },
+    {
+      "keywords": "LED table lamp dimmable eye protection USB charger folding",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 471,
+        "keyword_hits": [
+          "dimmable",
+          "lamp",
+          "protection",
+          "led",
+          "eye",
+          "usb",
+          "charger",
+          "table"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: LED Table Lamp with Dimmable Eye Protection and USB Charger, Foldable Design - Protect Your Eyes from UV Rays and Stay Safe at Work or Play\nKey Features:\n1. LED light source provides 600 lumens of bright, long-lasting illumination\n2. Durable design features a foldable base that can be easily stored in a drawer or desk drawer\n3. Dimmable LED technology allows you to adjust brightness up to 10x\n4. USB charging port enables quick access to your computer or other devices\n5. Anti-glare coating protects your eyes from glare and reflections\nDescription: Whether you're working on a laptop or playing video games, this LED table lamp is perfect for protecting your eyes from harmful UV rays. Its durable design makes it easy to store away when not in use, while its dimmable LED technology lets you adjust brightness as needed. The USB charging port keeps your device powered up without having to worry about cords getting tangled or damaged. This table lamp is perfect for anyone who wants to stay safe at work or play. Title"
+    },
+    {
+      "keywords": "non slip exercise yoga mat thick TPE eco strap",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 562,
+        "keyword_hits": [
+          "thick",
+          "exercise",
+          "yoga",
+          "non",
+          "strap",
+          "tpe",
+          "mat",
+          "slip",
+          "eco"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Yoga Mat with Thick TPE Eco Strap Non-Slip Exercise Mat for Your Yoga and Stretching Routine Title: Yoga Mat with Thick TPE Eco Strap Non-Slip Exercise Mat for Your Yoga and Stretching Routine Key Features: - Non-slip texture to prevent slipping on uneven surfaces - Thick TPE material for durability and comfort - Eco-friendly design to reduce waste - Adjustable straps for easy use and storage Title: Yoga Mat with Thick TPE Eco Strap Non-Slip Exercise Mat for Your Yoga and Stretching Routine Description: This yoga mat is made of a thick, durable TPE material that's perfect for your stretching routine. It has an adjustable strap system for easy use and storage, making it easy to carry around. The non-slip texture ensures you won't slip while exercising, and the thick TPE material keeps you comfortable during your practice. Plus, it's eco-friendly and made from recycled materials, reducing your environmental impact. Title: Yoga Mat with Thick TPE Eco Strap Non-Slip Exercise Mat for Your Yoga and Stretching Routine Product features include: - Non-slip texture"
+    },
+    {
+      "keywords": "10000 mAh portable battery charger USB-C fast charge light",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 699,
+        "keyword_hits": [
+          "mah",
+          "charge",
+          "fast",
+          "portable",
+          "usb",
+          "charger",
+          "battery",
+          "light"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: 10000 mAh Portable Battery Charger with Fast Charging and Light, USB-C Port for Quick Charge\nKey Features:\n- 10000mAh of high-capacity power\n- Fast charging up to 60W\n- USB-C port for quick charging\n- LED indicator lights for easy monitoring\n- Quiet operation for a comfortable charging experience\nDescription: Enjoy quick charging with this 10000mAh portable battery charger that charges your devices quickly and efficiently. With its fast charging capability, you can charge your phone, tablet, or laptop in just minutes. The USB-C port makes it easy to connect to your device, while the LED indicators help you monitor your charging progress. This portable charger is perfect for those who want to keep their devices charged without having to worry about cords or cables. With its high capacity and fast charging capabilities, it's the perfect choice for anyone looking to get their devices charged quickly and easily. #PortableBatteryCharger #FastCharge #USB-CPort #QuickCharge #TechGuru #PowerfulBattery #"
+    },
+    {
+      "keywords": "ceramic mug set 4 pieces 12oz dishwasher safe modern",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 613,
+        "keyword_hits": [
+          "dishwasher",
+          "pieces",
+          "modern",
+          "mug",
+          "ceramic",
+          "safe"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Ceramic Mug Set - Modern Dishwasher Safe Mugs with 4 Pieces, 12 Oz Capacity, and a Modern Design\nKey Features:\n1. Ceramic mugs in a modern design\n2. Dishwasher-safe cups\n3. 4 individual mugs\n4. 12 oz capacity\n5. Easy to clean and reusable\nDescription: Enjoy a modern look with these ceramic mugs that are dishwasher safe and perfect for cooking and baking. Each cup is made of high-quality ceramic and comes in a variety of colors to match your decor. Perfect for busy mornings or after work. (Note: The cups have a 12 oz capacity.) This set includes 4 individual mugs, making it easy to use throughout the day. (Note: The cups have a 12 oz capacity.) This set includes 4 individual mugs, making it easy to use throughout the day. (Note: The cups have a 12 oz capacity.) This set includes 4 individual mugs, making it easy to use throughout the day. (Note: The cups"
+    },
+    {
+      "keywords": "15.6 inch laptop bag water resistant USB port anti theft",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 599,
+        "keyword_hits": [
+          "bag",
+          "theft",
+          "port",
+          "resistant",
+          "usb",
+          "laptop",
+          "water",
+          "anti"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Waterproof Laptop Bag with USB Port and Anti-Theft Protection\nKey Features:\n- 15.6-inch screen for easy browsing and work\n- Water-resistant design to keep your laptop dry\n- USB port for charging, streaming, and more\n- Anti-theft feature to keep your belongings safe\n- Durable construction for years of use\nDescription: This waterproof laptop bag is perfect for keeping your laptop dry while you browse the web or stream videos. It has a 15.6-inch screen that's easy on the eyes and keeps your device clean. The bag also features a USB port so you can charge your phone or tablet without worrying about it getting lost. And don't forget the anti-theft feature - it keeps your belongings safe from prying eyes. This bag is durable enough to last through many adventures. Size: 7\" x 8\" x 0.9\", weight: 1.5 lbs. Price: $129.99\n\nNote: Prices may vary depending on location and store. Please check prices in your area before"
+    },
+    {
+      "keywords": "RGB mechanical keyboard 75 percent hot swappable wireless compact",
+      "model": "lora",
+      "score": 2,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "mechanical",
+          "hot",
+          "rgb",
+          "wireless",
+          "compact",
+          "keyboard",
+          "swappable"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: RGB Mechanical Keyboard with Wireless Hot Swappable and Compact Design - 75% Hot Swappable Wireless Keyboard with 60mm RGB LED backlight, 80-key touch screen, 1000ms response time, 1000Hz refresh rate, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, 1000W power supply, "
+    },
+    {
+      "keywords": "kitchen knives 5 piece stainless steel ergonomic gift box",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "kitchen",
+          "gift",
+          "ergonomic",
+          "box",
+          "steel",
+          "stainless",
+          "knives",
+          "piece"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Kitchen Knives 5 Piece Stainless Steel Ergonomic Gift Box\nKey Features:\n- 5 pieces of high-quality kitchen knives in a stylish, ergonomic design\n- Made from durable stainless steel with a sleek, modern look\n- Perfect for busy cooks and those who need to cut through multiple recipes quickly\n- Comes with a handy knife sheath for easy storage\n- Includes a set of 5 knives, each with its own handle and blade\n- Fits all common kitchen tasks, including chopping, slicing, and dicing\n- Designed for use on various cutting boards, from flatware to cutting boards\n- Comes with a knife sheath for easy storage\n- Includes a set of 5 knives, each with its own handle and blade\n- Fits all common kitchen tasks, including chopping, slicing, and dicing\n- Designed for use on various cutting boards, from flatware to cutting boards\n- Comes with a knife sheath for easy storage\n- Includes a set of 5 knives, each with its own handle and blade\n- Fits all common kitchen tasks, including"
+    },
+    {
+      "keywords": "lightweight breathable running shoes cushioned mesh men women",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 640,
+        "keyword_hits": [
+          "running",
+          "lightweight",
+          "shoes",
+          "breathable",
+          "mesh"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Lightweight, Breathable Running Shoes with Mesh Cushioning for Women and Men Title: Lightweight, Breathable Running Shoes with Mesh Cushioning for Women and Men Key Features: - Lightweight design for comfort and performance - Breathable mesh cushioning for a smooth ride - Adjustable straps for comfort and support - Durable construction for durability - Quick-dry technology for quick cooling - Multi-color options to match your style Title: Lightweight, Breathable Running Shoes with Mesh Cushioning for Women and Men Description: Discover our lightweight, breathable running shoes made of high-quality mesh cushioning that provides comfort and support for both women and men. These shoes are designed to keep you moving while keeping you cool in hot weather or warm in cold climates. The adjustable straps ensure a comfortable fit, and the multi-color options make them perfect for any outfit. With its durable construction and quick-dry technology, these shoes will help you stay on top of your training schedule. Title: Lightweight, Breathable Running Shoes with Mesh Cushioning for Women and Men Key Features: - Lightweight design for comfort and performance - Breath"
+    },
+    {
+      "keywords": "silent ergonomic wireless mouse rechargeable DPI adjustable",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 645,
+        "keyword_hits": [
+          "adjustable",
+          "ergonomic",
+          "wireless",
+          "mouse",
+          "dpi",
+          "rechargeable",
+          "silent"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Silent Ergonomic Wireless Mouse with DPI Adjustable and Rechargeable Product Features:\n- Silent operation, reducing eye strain and fatigue\n- Dots of precision, perfect for all tasks\n- Adjustable DPI for precise control on any screen\n- Built-in rechargeable battery, no need to worry about batteries\n- Easy to use, just a few clicks to get started\n- Comes with a 60-day money-back guarantee\nDescription: Get your hands on this silent ergonomic wireless mouse that's perfect for anyone who needs a reliable, comfortable, and efficient workspace. With its DPI adjustable design, you can customize the accuracy of your movements to suit your specific needs. And with a rechargeable battery, it's easy to charge when you're not using it. Plus, it's easy to use - just a few clicks to get started. So why wait? Invest in a mouse that will make your workday more productive and less stressful. Try it now! Title: Silent Ergonomic Wireless Mouse with DPI Adjustable and Rechargeable Product Key Features:\n- Silent operation, reducing eye strain and fatigue"
+    },
+    {
+      "keywords": "retractable dog lead 16ft reflective tangle free small medium",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 646,
+        "keyword_hits": [
+          "reflective",
+          "lead",
+          "retractable",
+          "dog",
+          "tangle",
+          "medium",
+          "free",
+          "small"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Retractable Dog Lead - 16ft Reflective Tangle Free Small Medium\nKey Features:\n1. Adjustable length of up to 16 feet\n2. Reflective material for better visibility in low light conditions\n3. Tangle-free design for easy disposal and storage\n4. Easy to use with a simple twist\n5. Comes with a leash and leash clip for added convenience\n\nDescription: This retractable dog lead is perfect for those who want a durable, stylish solution that's also great at keeping their dog safe from the elements. With its adjustable length of up to 16 feet, it can be used for short runs or longer walks. The reflective material makes it easy to see your dog when you're out and about, while the tangle-free design keeps them safe from getting tangled in the grass or other obstacles. Plus, it comes with a leash and leash clip for added convenience. Whether you're looking for a fun way to keep your dog entertained on long walks or just need a reliable companion, this retractable dog lead is sure to make your"
+    },
+    {
+      "keywords": "soy wax scented candles lavender vanilla 4 pack long burn gift",
+      "model": "lora",
+      "score": 5,
+      "details": {
+        "has_title": true,
+        "n_bullets": 5,
+        "has_features": true,
+        "desc_len": 530,
+        "keyword_hits": [
+          "vanilla",
+          "long",
+          "soy",
+          "wax",
+          "gift",
+          "scented",
+          "burn",
+          "candles",
+          "lavender"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Lavender Soy Wax Scented Candles - Long Burn Gift Pack\nKey Features:\n1. Soy wax wicks to a soft, smooth finish that's perfect for candle making and cooking\n2. Lavender scent is soothing and relaxing, perfect for relaxation\n3. Vanilla notes add a touch of sweetness and warmth to your candles\n4. Each candle comes in a long burn design with a unique pattern on each side\n5. A gift set of four candles includes a reusable candle holder, a small candle holder, and a matching candlestick\nDescription: Enjoy a relaxing candlelit dinner or a cozy night out with friends. Our long burn candles are perfect for those who want to make their home smell like lavender and vanilla. The soy wax wicks to a soft, smooth finish that's perfect for candle making and cooking. Lavender scent is soothing and relaxing, perfect for relaxation. Vanilla notes add a touch of sweetness and warmth to your candles. Each candle comes in a long burn design with a unique pattern on each side. A gift set of four candles includes a reusable candle holder"
+    },
+    {
+      "keywords": "adjustable dumbbells quick dial 5 to 52.5 lbs home gym space saving",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "dumbbells",
+          "saving",
+          "space",
+          "gym",
+          "adjustable",
+          "home",
+          "dial",
+          "quick"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Adjustable Dumbbells Quick Dial 5 to 52.5 lbs Home Gym Space Saving Product Features:\n- Adjustable weight capacity from 5 to 52.5 lbs\n- Quick dial system allows easy access and control\n- Lightweight design for portability\n- Compact size makes it perfect for small spaces\n- Easy to use with a simple dial mechanism\n- Versatile for various exercises, including squats, deadlifts, and pull-ups\n- Comes with a built-in weight scale for tracking progress\n- Includes a set of 60 dummies for added versatility\n- Compatible with most dumbbell brands and models\n- Available in black or white colors\n- Made in the USA\n- Weight capacity: 5 to 52.5 lbs\n- Quick dial system: 5 to 52.5 lbs\n- Lightweight design: 1/8 oz\n- Compact size: 17\" x 19\"\n- Easy to use: Dial controls, weighing display\n- Versatile: Squats, deadlifts,"
+    },
+    {
+      "keywords": "HEPA air purifier large room quiet carbon filter sleep mode",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 0,
+        "keyword_hits": [
+          "mode",
+          "room",
+          "carbon",
+          "filter",
+          "air",
+          "purifier",
+          "quiet",
+          "sleep",
+          "hepa"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: HEPA Air Purifier with Quiet Carbon Filter and Sleep Mode - Comfort in Your Room Title: HEPA Air Purifier with Quiet Carbon Filter and Sleep Mode - Comfort in Your Room Product features:\n- HEPA air purifiers are designed to remove 99.97% of airborne particles, including dust mites, pollen, and pet dander.\n- The carbon filter removes odors and allergens from your home's air.\n- The sleep mode reduces noise levels by up to 60 decibels, making it perfect for a peaceful night's rest.\n- Comes with a built-in humidifier that keeps your room comfortable during the day.\n- Easy-to-clean design ensures you can keep your home clean without sacrificing comfort.\n- Comes with a 1-year warranty and a free return policy.\n- Fits in most rooms and is easy to install.\n- Comes with a 1-year warranty and a free return policy.\n- Fits in most rooms and is easy to install.\n- Comes with a 1-year warranty and a free return policy.\n- Fits in most rooms and"
+    },
+    {
+      "keywords": "folding lightweight baby stroller one hand fold basket canopy",
+      "model": "lora",
+      "score": 3,
+      "details": {
+        "has_title": true,
+        "n_bullets": 0,
+        "has_features": false,
+        "desc_len": 940,
+        "keyword_hits": [
+          "basket",
+          "folding",
+          "one",
+          "canopy",
+          "fold",
+          "baby",
+          "hand",
+          "stroller"
+        ],
+        "n_titles": 2
+      },
+      "output": "Title: Baby Stroller One Hand Canopy Folding Basket Stroller Product Title: Baby Stroller One Hand Canopy Folding Basket Stroller Description: This baby stroller is perfect for babies and toddlers who need a little extra space to play. It has a one-hand canopy that folds down when not in use, making it easy to carry around. The basket is also spacious enough for your child to stretch out comfortably. The stroller is made of durable materials and comes with a built-in diaper bag for added convenience. Key Features: - One-handed canopy that folds down when not in use - Spacious basket for your child to stretch out comfortably - Durable materials for durability - Built-in diaper bag for added convenience - Easy to carry around on the go - Perfect for busy parents looking for a baby stroller that's both functional and stylish\n\nTitle: Baby Stroller One Hand Canopy Folding Basket Stroller Product Title: Baby Stroller One Hand Canopy Folding Basket Stroller Description: This baby stroller is perfect for babies and toddlers who need a little extra space to play. It has a one"
+    },
+    {
+      "keywords": "hanging toiletry bag waterproof organizer large capacity travel",
+      "model": "lora",
+      "score": 4,
+      "details": {
+        "has_title": true,
+        "n_bullets": 10,
+        "has_features": false,
+        "desc_len": 618,
+        "keyword_hits": [
+          "hanging",
+          "travel",
+          "bag",
+          "capacity",
+          "large",
+          "organizer",
+          "waterproof"
+        ],
+        "n_titles": 1
+      },
+      "output": "Title: Travel Organizer Hanging Bag Waterproof Organizer Large Capacity Travel Bag with Zipper Closure\nKey Features:\n1. Large capacity to hold up to 60 items\n2. Waterproof design to keep your belongings dry in the rain\n3. Compact size, easy to carry and store\n4. Zippered closure keeps everything tidy\n5. Easy to use, no need to open it when you want to take a break\nDescription: Get organized on-the-go with this travel organizer hanging tote bag. It's perfect for packing trips or traveling around town. The zippered closure makes it easy to carry and store all of your essentials. This bag is also very water-resistant so you can stay dry while you're out exploring! Title: Travel Organizer Hanging Bag Waterproof Organizer Large Capacity Travel Bag with Zipper Closure\nKey Features:\n1. Large capacity to hold up to 60 items\n2. Waterproof design to keep your belongings dry in the rain\n3. Compact size, easy to carry and store\n4. Zippered closure keeps everything tidy\n5. Easy to use, no need to"
+    }
+  ]
+}
