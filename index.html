@@ -358,7 +358,7 @@ body{
 <section class="section" id="projects">
     <div class="section-header">
         <h2>精选 <span class="highlight">项目</span></h2>
-        <p>6 个跨领域的完整项目</p>
+        <p>12 个跨领域的完整项目</p>
         <div class="bar"></div>
     </div>
     <div class="projects">
@@ -533,6 +533,181 @@ body{
                 </div>
             </div>
         </div>
+
+        <!-- 7. RAG Knowledge Base -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual ml">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-database"></i></div>
+                    <div class="visual-tag">RAG · Knowledge Base</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">07</div>
+                    <h3>作品集知识库问答 RAG</h3>
+                    <div class="project-eng">RAG Q&amp;A · Python · Chroma</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="ml">Chroma</span><span class="ml">bge-small-zh</span><span class="ml">TF-IDF</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>纯 Python 知识库问答（无 LangChain），以自己的项目文档为语料：</p>
+                        <ul>
+                            <li><i class="fas fa-book"></i> 11 篇项目文档，Chroma + TF-IDF 混合检索</li>
+                            <li><i class="fas fa-language"></i> 本地中文向量模型 bge-small-zh-v1.5，检索评估 6/6 命中</li>
+                            <li><i class="fas fa-quote-left"></i> 生成只依据检索到的原文，不编造答案</li>
+                            <li><i class="fas fa-exclamation-triangle"></i> 生成步骤尚未用真实模型 key 端到端实测</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/rag-knowledge-base" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Cat Care Frontend -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual app">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-cat"></i></div>
+                    <div class="visual-tag">Frontend · Vue 3</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">08</div>
+                    <h3>宠物猫养护前端</h3>
+                    <div class="project-eng">Cat Care Frontend · Vue 3 + Vite</div>
+                    <div class="tech-stack">
+                        <span class="vu">Vue 3</span><span class="vu">Vite</span><span class="js">JavaScript</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>为自家白猫做的养护记录前端：</p>
+                        <ul>
+                            <li><i class="fas fa-home"></i> 首页、喂食、体重、疫苗/驱虫、健康打卡 5 个标签页</li>
+                            <li><i class="fas fa-chart-line"></i> 体重手写 SVG 折线图，无图表库依赖</li>
+                            <li><i class="fas fa-database"></i> 数据存 localStorage，演示数据可一键清空</li>
+                            <li><i class="fas fa-bell"></i> 疫苗/驱虫过期红色提醒</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/cat-care-frontend" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. LoRA Fine-tune -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual ml">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="visual-tag">LoRA Fine-tuning</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">09</div>
+                    <h3>LoRA 微调实验：亚马逊 Listing 生成</h3>
+                    <div class="project-eng">LoRA Fine-tune · Qwen2.5-0.5B · PEFT</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="ml">PEFT</span><span class="ml">LoRA</span><span class="ai">Qwen2.5-0.5B</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>用 PEFT 对 Qwen2.5-0.5B-Instruct 做 LoRA 微调，学写亚马逊 Listing：</p>
+                        <ul>
+                            <li><i class="fas fa-sliders-h"></i> LoRA r=8，仅训 54 万参数，占总参数 0.11%</li>
+                            <li><i class="fas fa-file-alt"></i> 自写 122 条 Listing 样本，CPU 训练 12.7 分钟</li>
+                            <li><i class="fas fa-chart-line"></i> 同一批 20 条评估题，格式合规分 2.0/5 → 3.9/5</li>
+                            <li><i class="fas fa-info-circle"></i> adapter 权重未上传，按 README 用 train.py 复现</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/lora-finetune" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Wine Prediction Frontend -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual api">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-desktop"></i></div>
+                    <div class="visual-tag">Frontend · TypeScript</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">10</div>
+                    <h3>葡萄酒分类预测前端</h3>
+                    <div class="project-eng">Wine Prediction Frontend · Vue 3 + TS + Pinia</div>
+                    <div class="tech-stack">
+                        <span class="vu">Vue 3</span><span class="vu">TypeScript</span><span class="vu">Pinia</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>为自家 Flask 预测服务写的配套前端：</p>
+                        <ul>
+                            <li><i class="fas fa-wine-bottle"></i> 13 个特征表单调 POST /predict，展示类别与概率条形图</li>
+                            <li><i class="fas fa-history"></i> GET /history 展示最近 20 条预测记录</li>
+                            <li><i class="fas fa-cogs"></i> Pinia 集中管理状态，API 层类型化并带 15 秒超时</li>
+                            <li><i class="fas fa-exclamation-circle"></i> 加载 / 空 / 错误三态齐全，后端不通明确报错并可切入演示模式</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/wine-prediction-frontend" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Cat Care Backend -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual api">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-server"></i></div>
+                    <div class="visual-tag">Backend API</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">11</div>
+                    <h3>宠物猫养护后端 API</h3>
+                    <div class="project-eng">Cat Care Backend · Flask + SQLite</div>
+                    <div class="tech-stack">
+                        <span class="py">Python</span><span class="py">Flask</span><span class="js">SQLite</span><span class="js">pytest</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>为自家猫养护前端写的配套后端 API：</p>
+                        <ul>
+                            <li><i class="fas fa-database"></i> 喂食 / 体重 / 疫苗驱虫 / 健康打卡四类资源增删改查</li>
+                            <li><i class="fas fa-list-ol"></i> 列表支持分页，X-API-Key 鉴权（无 key 返回 401）</li>
+                            <li><i class="fas fa-check-circle"></i> 输入校验失败返回 400，pytest 13 个测试全过</li>
+                            <li><i class="fas fa-laptop"></i> 学校项目，本地运行，未部署</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/cat-care-backend" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Cooking Game GDD -->
+        <div class="project-card">
+            <div class="project-inner">
+                <div class="project-visual doc">
+                    <div class="visual-bg"></div>
+                    <div class="visual-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="visual-tag">Game Design Document</div>
+                </div>
+                <div class="project-info">
+                    <div class="project-num">12</div>
+                    <h3>《欢乐小厨》完整游戏设计文档</h3>
+                    <div class="project-eng">Cooking Game GDD · Game Design</div>
+                    <div class="tech-stack">
+                        <span class="ai">游戏策划</span><span class="ai">核心循环</span><span class="ai">数值设计</span>
+                    </div>
+                    <div class="project-desc">
+                        <p>为自家迷你做饭小游戏写的扩展设计文档：</p>
+                        <ul>
+                            <li><i class="fas fa-sync-alt"></i> 核心循环：接单—选食材—烹饪—上菜，单灶台取舍为核心决策点</li>
+                            <li><i class="fas fa-utensils"></i> 5 道新菜与第 4–10 关进阶表，经济与升级系统（第二个灶台 150 金币）</li>
+                            <li><i class="fas fa-star"></i> 星级评定与留存付费原则，试玩计划与“太难/太简单”判定标准</li>
+                            <li><i class="fas fa-info-circle"></i> 扩展部分为设计、未实现，没有真实玩家试玩数据</li>
+                            <li><i class="fab fa-github"></i> <a href="https://github.com/Justjy-byte/portfolio/tree/master/projects/cooking-game-gdd" target="_blank" style="color:#6c63ff;text-decoration:none">查看源码 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         </div>
 
